@@ -1,1 +1,1 @@
-[Install Jenkins on Linux (Ubuntu, CentOS, etc.)](https://www.jenkins.io/doc/book/installing/linux/#linux)
+To be done
