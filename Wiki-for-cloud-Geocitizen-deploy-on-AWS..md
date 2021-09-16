@@ -1,5 +1,5 @@
 # Steps of deploy:
-##    install Terraform
+##    install [[Terraform|pipeline]]
 ##    install Ansible
 ##    install Jenkins
 ##    write Terraform script for deploy infrastructure and store it on GitHub
