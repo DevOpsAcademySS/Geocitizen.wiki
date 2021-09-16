@@ -1,5 +1,3 @@
-# How to create Ansible playbook for setup application and database
-
 ## Install Ansible on Ubuntu
 Ubuntu builds are available in a PPA here.
 
