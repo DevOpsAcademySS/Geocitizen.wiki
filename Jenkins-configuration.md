@@ -2,51 +2,21 @@
 First of all for work Jenkins must be installed Java, if not installed _sudo apt/yum install openjdk-11-jdk_.
 ## 2. Install Jenkins:
 [Install Jenkins on Linux (Ubuntu, CentOS, etc.)](https://www.jenkins.io/doc/book/installing/linux/#linux)
- 
-### Table of Contents
- Prerequisites
 
-Debian/Ubuntu
-Start Jenkins
+## Prerequisites
 
-Red Hat / CentOS
-Start Jenkins
-
-Post-installation setup wizard
-Unlocking Jenkins
-Customizing Jenkins with plugins
-Creating the first administrator user
-Jenkins installers are available for several Linux distributions.
-
-Prerequisites
 Minimum hardware requirements:
-
 256 MB of RAM
-
 1 GB of drive space (although 10 GB is a recommended minimum if running Jenkins as a Docker container)
 
 Recommended hardware configuration for a small team:
-
 4 GB+ of RAM
-
 50 GB+ of drive space
 
-Comprehensive hardware recommendations:
-
-Hardware: see the Hardware Recommendations page
-
-Software requirements:
-
-Java: see the Java Requirements page
-
-Web browser: see the Web Browser Compatibility page
-
-For Windows operating system: Windows Support Policy
-
-Debian/Ubuntu
+## Debian/Ubuntu
 On Debian and Debian-based distributions like Ubuntu you can install Jenkins through apt.
 
-Long Term Support release
+### Long Term Support release
 A LTS (Long-Term Support) release is chosen every 12 weeks from the stream of regular releases as the stable release for that time period. It can be installed from the debian-stable apt repository.
 
 wget -q -O - https://pkg.jenkins.io/debian-stable/jenkins.io.key | sudo apt-key add -
