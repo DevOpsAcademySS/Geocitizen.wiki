@@ -2,7 +2,7 @@
 
 ##    [[Install and configure Terraform|Terraform configuration]]
 
-##    [[Install and configure Ansible|How to create Ansible playbook for setup application and database]]
+##    [[Install and configure Ansible|Ansible configuration]]
 
 ##    [[Install and configure Jenkins|Jenkins configuration]]
 
