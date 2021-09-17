@@ -90,9 +90,11 @@ Click one of the two options shown:
 ### Plugins needed for deploy Geocitizen:
 
 * For connect to AWS via IAM user with access key and secret access key: CloudBees AWS Credentials Plugin
+
 [How to Integrate Jenkins With AWS](https://www.youtube.com/watch?v=iiF2iQV-3eM&ab_channel=CloudBeesTV)
 
 * For work with Terraform: Terraform Plugin
+
 [How to run terraform from Jenkins ? | Jenkins pipeline and Terraform integration | terraform CI/CD](https://www.youtube.com/watch?v=5jwYGCAr_pw&ab_channel=JavaHomeCloud)
 
 
