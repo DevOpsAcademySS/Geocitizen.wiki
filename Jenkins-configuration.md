@@ -1,7 +1,7 @@
 ## 1. Install Java:
 First of all for work Jenkins must be installed Java, if not installed `sudo apt/yum install openjdk-11-jdk` (Ubuntu); `sudo yum install epel-release java-11-openjdk-devel`(Centos) .
 ## 2. Install Jenkins:
-[Install Jenkins on Linux (Ubuntu, CentOS, etc.); official tutorial](https://www.jenkins.io/doc/book/installing/linux/#linux)
+[Official tutorial: Install Jenkins on Linux (Ubuntu, CentOS, etc.)](https://www.jenkins.io/doc/book/installing/linux/#linux)
 
 ## Debian/Ubuntu
 
