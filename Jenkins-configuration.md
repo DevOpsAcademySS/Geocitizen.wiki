@@ -87,8 +87,10 @@ Click one of the two options shown:
 >If you are not sure what plugins you need, choose Install suggested plugins. You can install (or remove) additional Jenkins plugins at a >later point in time via the Manage Jenkins > Manage Plugins page in Jenkins.
 >The setup wizard shows the progression of Jenkins being configured and your chosen set of Jenkins plugins being installed. This process may >take a few minutes.
 
-### For connecting Jenkins to AWS via IAM user with access key and secret access key: CloudBees AWS Credentials Plugin
-### For work with Terraform: Terraform Plugin
+### For connect to AWS via IAM user with access key and secret access key: CloudBees AWS Credentials Plugin
+
+[### For work with Terraform: Terraform Plugin](https://www.youtube.com/watch?v=5jwYGCAr_pw&ab_channel=JavaHomeCloud)
+
 
 ## 5. Creating the first administrator user
 
