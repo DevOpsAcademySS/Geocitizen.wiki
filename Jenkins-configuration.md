@@ -76,6 +76,7 @@ When you first access a new Jenkins instance, you are asked to unlock it using a
 
 > Browse to http://localhost:8080 (or whichever port you configured for Jenkins when installing it) and wait until the Unlock Jenkins page 
 > appears.
+![Unlocking Jenkins](https://www.jenkins.io/doc/book/resources/tutorials/setup-jenkins-01-unlock-jenkins-page.jpg)
 
 Unlock Jenkins page
 
