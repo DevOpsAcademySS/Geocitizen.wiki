@@ -74,25 +74,24 @@ This setup wizard takes you through a few quick "one-off" steps to unlock Jenkin
 ### Unlocking Jenkins
 When you first access a new Jenkins instance, you are asked to unlock it using an automatically-generated password.
 
-> Browse to http://localhost:8080 (or whichever port you configured for Jenkins when installing it) and wait until the Unlock Jenkins page 
-> appears.
+* Browse to http://localhost:8080 (or whichever port you configured for Jenkins when installing it) and wait until the Unlock Jenkins page 
+appears.
 ![Unlocking Jenkins](https://www.jenkins.io/doc/book/resources/tutorials/setup-jenkins-01-unlock-jenkins-page.jpg)
 
 Unlock Jenkins page
 
-From the Jenkins console log output, copy the automatically-generated alphanumeric password (between the 2 sets of asterisks).
+* From the Jenkins console log output, copy the automatically-generated alphanumeric password (between the 2 sets of asterisks).
+![Jenkins console log output](https://www.jenkins.io/doc/book/resources/tutorials/setup-jenkins-02-copying-initial-admin-password.png)
 
-### Copying initial admin password
-Note:
-
-The command: sudo cat /var/lib/jenkins/secrets/initialAdminPassword will print the password at console.
+>Note:
+>The command: `sudo cat /var/lib/jenkins/secrets/initialAdminPassword` will print the password at console.
+>
 
 On the Unlock Jenkins page, paste this password into the Administrator password field and click Continue.
-Notes:
 
-You can always access the Jenkins console log from the Docker logs (above).
+>Notes:
+>The Jenkins console log indicates the location (in the Jenkins home directory) where this password can also be obtained. This password must >be entered in the setup wizard on new Jenkins installations before you can access Jenkins’s main UI. This password also serves as the >default admininstrator account’s password (with username "admin") if you happen to skip the subsequent user-creation step in the setup >wizard.
 
-The Jenkins console log indicates the location (in the Jenkins home directory) where this password can also be obtained. This password must be entered in the setup wizard on new Jenkins installations before you can access Jenkins’s main UI. This password also serves as the default admininstrator account’s password (with username "admin") if you happen to skip the subsequent user-creation step in the setup wizard.
 
 ## 4. Customizing Jenkins with plugins
 After unlocking Jenkins, the Customize Jenkins page appears. Here you can install any number of useful plugins as part of your initial setup.
