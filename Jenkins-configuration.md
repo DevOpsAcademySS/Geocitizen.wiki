@@ -3,21 +3,9 @@ First of all for work Jenkins must be installed Java, if not installed `sudo apt
 ## 2. Install Jenkins:
 [Install Jenkins on Linux (Ubuntu, CentOS, etc.); official tutorial](https://www.jenkins.io/doc/book/installing/linux/#linux)
 
-## Prerequisites
-
-Minimum hardware requirements:
-256 MB of RAM
-1 GB of drive space (although 10 GB is a recommended minimum if running Jenkins as a Docker container)
-
-Recommended hardware configuration for a small team:
-4 GB+ of RAM
-50 GB+ of drive space
-
 ## Debian/Ubuntu
-On Debian and Debian-based distributions like Ubuntu you can install Jenkins through apt.
 
 Long Term Support release
-A LTS (Long-Term Support) release is chosen every 12 weeks from the stream of regular releases as the stable release for that time period. It can be installed from the debian-stable apt repository.
 
 `wget -q -O - https://pkg.jenkins.io/debian-stable/jenkins.io.key | sudo apt-key add -`
 
@@ -30,10 +18,8 @@ A LTS (Long-Term Support) release is chosen every 12 weeks from the stream of re
 
 
 ## Red Hat / CentOS
-You can install Jenkins through yum on Red Hat Enterprise Linux, CentOS, and other Red Hat based distributions. You need to choose either the Jenkins Long Term Support release or the Jenkins weekly release.
 
 Long Term Support release
-A LTS (Long-Term Support) release is chosen every 12 weeks from the stream of regular releases as the stable release for that time period. It can be installed from the redhat-stable yum repository.
 
 `sudo wget -O /etc/yum.repos.d/jenkins.repo \
     https://pkg.jenkins.io/redhat-stable/jenkins.repo`
@@ -66,12 +52,8 @@ If everything has been set up correctly, you should see an output like this:
 
 If you have a firewall installed, you must add Jenkins as an exception. You must change YOURPORT in the script below to the port you want to use. Port 8080 is the most common.
 
-## 3. Post-installation setup wizard
-After downloading, installing and running Jenkins using one of the procedures above, the post-installation setup wizard begins.
 
-This setup wizard takes you through a few quick "one-off" steps to unlock Jenkins, customize it with plugins and create the first administrator user through which you can continue accessing Jenkins.
-
-### Unlocking Jenkins
+## 3. Unlocking Jenkins
 When you first access a new Jenkins instance, you are asked to unlock it using an automatically-generated password.
 
 * Browse to http://localhost:8080 (or whichever port you configured for Jenkins when installing it) and wait until the Unlock Jenkins page 
@@ -94,13 +76,13 @@ On the Unlock Jenkins page, paste this password into the Administrator password 
 
 
 ## 4. Customizing Jenkins with plugins
-After unlocking Jenkins, the Customize Jenkins page appears. Here you can install any number of useful plugins as part of your initial setup.
 
 Click one of the two options shown:
 
-Install suggested plugins - to install the recommended set of plugins, which are based on most common use cases.
+    1) Install suggested plugins - to install the recommended set of plugins, which are based on most common use cases.
 
-Select plugins to install - to choose which set of plugins to initially install. When you first access the plugin selection page, the suggested plugins are selected by default.
+    2) Select plugins to install - to choose which set of plugins to initially install. When you first access the plugin selection page, the 
+       suggested plugins are selected by default.
 
 >If you are not sure what plugins you need, choose Install suggested plugins. You can install (or remove) additional Jenkins plugins at a >later point in time via the Manage Jenkins > Manage Plugins page in Jenkins.
 >The setup wizard shows the progression of Jenkins being configured and your chosen set of Jenkins plugins being installed. This process may >take a few minutes.
