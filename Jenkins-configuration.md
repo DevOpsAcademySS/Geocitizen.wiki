@@ -102,10 +102,10 @@ Install suggested plugins - to install the recommended set of plugins, which are
 
 Select plugins to install - to choose which set of plugins to initially install. When you first access the plugin selection page, the suggested plugins are selected by default.
 
-If you are not sure what plugins you need, choose Install suggested plugins. You can install (or remove) additional Jenkins plugins at a later point in time via the Manage Jenkins > Manage Plugins page in Jenkins.
-The setup wizard shows the progression of Jenkins being configured and your chosen set of Jenkins plugins being installed. This process may take a few minutes.
+>If you are not sure what plugins you need, choose Install suggested plugins. You can install (or remove) additional Jenkins plugins at a >later point in time via the Manage Jenkins > Manage Plugins page in Jenkins.
+>The setup wizard shows the progression of Jenkins being configured and your chosen set of Jenkins plugins being installed. This process may >take a few minutes.
 
-Creating the first administrator user
+## 5. Creating the first administrator user
 Finally, after customizing Jenkins with plugins, Jenkins asks you to create your first administrator user.
 
 When the Create First Admin User page appears, specify the details for your administrator user in the respective fields and click Save and Finish.
