@@ -16,11 +16,11 @@ To deploy infrastructure with Terraform:
 
 # Get started
 
-To get started with Terraform click [here](https://learn.hashicorp.com/terraform)
+To get started with Terraform click [**here**](https://learn.hashicorp.com/terraform)
 
 # Install Terraform
 
-To install Terraform folow the [official guide](https://learn.hashicorp.com/tutorials/terraform/install-cli?in=terraform/aws-get-started).
+To install Terraform folow the [**official guide**](https://learn.hashicorp.com/tutorials/terraform/install-cli?in=terraform/aws-get-started).
 
 # Verify the installation
 
@@ -57,6 +57,193 @@ Also you can check how to **[Define Input Variables][def-ipt-var]**, **[Query Da
 
 # Configuration
 
-Here are [official providers](https://registry.terraform.io/browse/providers) documentation.
+Here are [**official providers**](https://registry.terraform.io/browse/providers) documentation also check out [**Terraform Language documentation**](https://www.terraform.io/docs/language/index.html).
 
-Create 
+Create 4 files:
+
+- [**main.tf**](#maintf)
+- [**outputs.tf**](#outputstf)
+- [**variables.tf**](#variablestf)
+- [**security_group_rules.tf**](#securitytf)
+
+After that you can do folowing steps.
+
+- In `main.tf` paste following code: <a id="maintf"></a>
+
+```tf
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 3.0"
+    }
+  }
+  required_version = ">=0.14.9"
+}
+
+provider "aws" {
+  access_key = var.access_key_id
+  secret_key = var.secrett_access_key
+  region     = var.default_region
+}
+
+resource "aws_instance" "redhat_geocitizen_service" {
+  ami                    = "ami-0baa9e2e64f3c00db"
+  instance_type          = "t3.micro"
+  vpc_security_group_ids = [aws_security_group.redhat_security.id]
+  tags = {
+    Name = "Red Hat Geocitizen"
+  }
+}
+
+resource "aws_instance" "ubuntu_database_srvice" {
+  ami                    = "ami-0ff338189efb7ed37"
+  instance_type          = "t3.micro"
+  vpc_security_group_ids = [aws_security_group.ubuntu_security.id]
+  tags = {
+    Name = "Ubuntu PostgreSQL"
+  }
+}
+```
+
+- In `outputs.tf` paste following code: <a id="outputstf"></a>
+
+```tf
+output "redhat_public_ip_address" {
+  value = aws_instance.redhat_geocitizen_service.public_ip
+}
+
+output "ubuntu_public_ip_address" {
+  value = aws_instance.ubuntu_database_srvice.public_ip
+}
+```
+
+- In `variables.tf` paste following code: <a id="variablestf"></a>
+
+```tf
+variable "access_key_id" {
+  default = "yor_access_key_id" # change values to yours
+}
+variable "default_region" {
+  default = "eu-north-1"
+}
+variable "secrett_access_key" {
+  default = "your_secrett_access_key" # change values to yours
+}
+
+variable "ports" {
+  type    = list(number)
+  default = [80, 80, 443, 53]
+}
+
+```
+
+- In `security_group_rules.tf` paste following code: <a id="securitytf"></a>
+
+```tf
+resource "aws_security_group" "redhat_security" {
+  name        = "redhat_security"
+  description = "Allow acces for Geocitizen"
+  dynamic "ingress" {
+    for_each = var.ports
+    content {
+      cidr_blocks      = ["0.0.0.0/0"]
+      description      = "Allow all ingress ports"
+      from_port        = ingress.value
+      ipv6_cidr_blocks = ["::/0"]
+      protocol         = "tcp"
+      to_port          = ingress.value
+    }
+  }
+}
+
+resource "aws_security_group" "ubuntu_security" {
+  name        = "ubuntu_security"
+  description = "Allow PostgreSQL"
+  dynamic "ingress" {
+    for_each = var.ports
+    content {
+      cidr_blocks      = ["0.0.0.0/0"]
+      description      = "Allow all ingress ports"
+      from_port        = ingress.value
+      ipv6_cidr_blocks = ["::/0"]
+      protocol         = "tcp"
+      to_port          = ingress.value
+    }
+  }
+}
+
+resource "aws_security_group_rule" "allow_all_redhat" {
+  security_group_id = aws_security_group.redhat_security.id
+  type              = "egress"
+  cidr_blocks       = ["0.0.0.0/0"]
+  description       = "Allow all egress ports"
+  from_port         = 0
+  ipv6_cidr_blocks  = ["::/0"]
+  protocol          = "-1"
+  to_port           = 0
+}
+
+resource "aws_security_group_rule" "allow_all_ubuntu" {
+  security_group_id = aws_security_group.ubuntu_security.id
+  type              = "egress"
+  cidr_blocks       = ["0.0.0.0/0"]
+  description       = "Allow all egress ports"
+  from_port         = 0
+  ipv6_cidr_blocks  = ["::/0"]
+  protocol          = "-1"
+  to_port           = 0
+}
+
+resource "aws_security_group_rule" "allow_tomcat" {
+  type              = "ingress"
+  security_group_id = aws_security_group.redhat_security.id
+  cidr_blocks       = ["0.0.0.0/0"]
+  description       = "Allow tomcat"
+  from_port         = 8080
+  ipv6_cidr_blocks  = ["::/0"]
+  protocol          = "tcp"
+  to_port           = 8080
+}
+
+resource "aws_security_group_rule" "allow_postgres" {
+  type              = "ingress"
+  security_group_id = aws_security_group.ubuntu_security.id
+  cidr_blocks       = ["0.0.0.0/0"]
+  description       = "Allow postgresql"
+  from_port         = 5432
+  ipv6_cidr_blocks  = ["::/0"]
+  protocol          = "tcp"
+  to_port           = 5432
+}
+```
+
+# Run Terraform
+
+Finally, run:
+
+1. Initialize the project, with downloads providers specified in `.tf` files that allow Terraform to interact with them.
+
+```sh
+terraform init
+```
+
+2. Show the plan of Terraform that will be executed.
+
+```sh
+terraform plan
+```
+
+3. Apply Terraform plan and type **'yes'**.
+
+```sh
+terraform apply
+```
+
+4. Destroy your infrastructure when you're done.
+
+```sh
+terraform destroy
+```
+
+If you want more, check out [**Terraform CLI Documentation**](https://www.terraform.io/docs/cli/index.html) and [**Terraform Language documentation**](https://www.terraform.io/docs/language/index.html) for more information.
