@@ -84,19 +84,7 @@ Click one of the two options shown:
     2) Select plugins to install - to choose which set of plugins to initially install. When you first access the plugin selection page, the 
        suggested plugins are selected by default.
 
->If you are not sure what plugins you need, choose Install suggested plugins. You can install (or remove) additional Jenkins plugins at a >later point in time via the Manage Jenkins > Manage Plugins page in Jenkins.
->The setup wizard shows the progression of Jenkins being configured and your chosen set of Jenkins plugins being installed. This process may >take a few minutes.
-
-### Plugins needed for deploy Geocitizen:
-
-* For connect to AWS via IAM user with access key and secret access key: CloudBees AWS Credentials Plugin
-
-[How to Integrate Jenkins With AWS](https://www.youtube.com/watch?v=iiF2iQV-3eM&ab_channel=CloudBeesTV)
-
-* For work with Terraform: Terraform Plugin
-
-[How to run terraform from Jenkins ? | Jenkins pipeline and Terraform integration | terraform CI/CD](https://www.youtube.com/watch?v=5jwYGCAr_pw&ab_channel=JavaHomeCloud)
-
+> The best solution would be choose Install suggested plugins
 
 ## 5. Creating the first administrator user
 
@@ -110,3 +98,14 @@ When the Jenkins is ready page appears, click Start using Jenkins.
 > If the page does not automatically refresh after a minute, use your web browser to refresh the page manually.
 > If required, log in to Jenkins with the credentials of the user you just created and you are ready to start using Jenkins!
 
+### Plugins needed for deploy Geocitizen:
+
+* For connect to AWS via IAM user with access key and secret access key: CloudBees AWS Credentials Plugin
+
+[How to Integrate Jenkins With AWS](https://www.youtube.com/watch?v=iiF2iQV-3eM&ab_channel=CloudBeesTV)
+
+* For work with Terraform: Terraform Plugin
+
+[How to run terraform from Jenkins ? | Jenkins pipeline and Terraform integration | terraform CI/CD](https://www.youtube.com/watch?v=5jwYGCAr_pw&ab_channel=JavaHomeCloud)
+
+For install plugins manually :  Manage Jenkins > Manage Plugins & click on the bookmark **available**
