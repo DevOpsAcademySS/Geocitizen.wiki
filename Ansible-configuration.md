@@ -15,7 +15,7 @@ Ubuntu  ansible_host={{ ip }} ansible_ssh_user=ubuntu ansible_ssh_private_key_fi
 [web_server]
 CentOS  ansible_host={{ ip }} ansible_ssh_user=ec2-user ansible_ssh_private_key_file=~/.ssh/key.pem
 ```
-## Creat main.yml
+## Create main.yml
 Write the following text in main.yml:
 ```yaml
 ---
