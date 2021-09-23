@@ -82,14 +82,13 @@ terraform {
 }
 
 provider "aws" {
-  access_key = var.access_key_id
-  secret_key = var.secrett_access_key
-  region     = var.default_region
+  region = var.default_region
 }
 
 resource "aws_instance" "redhat_geocitizen_service" {
   ami                    = "ami-0baa9e2e64f3c00db"
   instance_type          = "t3.micro"
+  key_name               = "andre centos 7 core"
   vpc_security_group_ids = [aws_security_group.redhat_security.id]
   tags = {
     Name = "Red Hat Geocitizen"
@@ -99,6 +98,7 @@ resource "aws_instance" "redhat_geocitizen_service" {
 resource "aws_instance" "ubuntu_database_srvice" {
   ami                    = "ami-0ff338189efb7ed37"
   instance_type          = "t3.micro"
+  key_name               = "andre ubuntu server 20.04"
   vpc_security_group_ids = [aws_security_group.ubuntu_security.id]
   tags = {
     Name = "Ubuntu PostgreSQL"
@@ -121,21 +121,18 @@ output "ubuntu_public_ip_address" {
 - In `variables.tf` paste following code: <a id="variablestf"></a>
 
 ```tf
-variable "access_key_id" {
-  default = "yor_access_key_id" # change values to yours
-}
 variable "default_region" {
   default = "eu-north-1"
 }
-variable "secrett_access_key" {
-  default = "your_secrett_access_key" # change values to yours
-}
 
-variable "ports" {
+variable "redhat_ports" {
   type    = list(number)
-  default = [80, 80, 443, 53]
+  default = [22, 80, 443, 53] # 8080
 }
-
+variable "ubuntu_ports" {
+  type    = list(number)
+  default = [22, 80, 443, 53] # 5432
+}
 ```
 
 - In `security_group_rules.tf` paste following code: <a id="securitytf"></a>
@@ -145,7 +142,7 @@ resource "aws_security_group" "redhat_security" {
   name        = "redhat_security"
   description = "Allow acces for Geocitizen"
   dynamic "ingress" {
-    for_each = var.ports
+    for_each = var.redhat_ports
     content {
       cidr_blocks      = ["0.0.0.0/0"]
       description      = "Allow all ingress ports"
@@ -161,7 +158,7 @@ resource "aws_security_group" "ubuntu_security" {
   name        = "ubuntu_security"
   description = "Allow PostgreSQL"
   dynamic "ingress" {
-    for_each = var.ports
+    for_each = var.ubuntu_ports
     content {
       cidr_blocks      = ["0.0.0.0/0"]
       description      = "Allow all ingress ports"
