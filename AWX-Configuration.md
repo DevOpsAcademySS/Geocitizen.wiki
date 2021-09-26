@@ -1,9 +1,15 @@
 # AWX Configuration
 *by Mykola Kozak*
+
+## [AWX github repository](https://github.com/ansible/awx)
 ### AWX installation(new version)
+[Official Github repository of AWX Operator](https://github.com/ansible/awx-operator)
+
 [Install AWX-operator on Ubuntu 20 using Minikube](https://gist.github.com/dmccuk/93db22e9b30d1963b8fca0de96fc82f0)
 
 ### AWX installation(old version)
+[Official Github guide](https://github.com/ansible/awx/blob/17.0.1/INSTALL.md)
+
 [Install AWX using Docker](https://www.youtube.com/watch?v=eZHk5VApyXE)
 
 I installed the latest verison of AWX
