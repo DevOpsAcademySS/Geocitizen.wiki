@@ -7,7 +7,7 @@
 [Install AWX using Docker](https://www.youtube.com/watch?v=eZHk5VApyXE)
 
 I installed the new verison of AWX
-![](https://imgur.com/UNcPa78.png)
+    ![](https://imgur.com/UNcPa78.png)
 
 ## Interface
 AWX interface is really user frienly and easy to navigate.
