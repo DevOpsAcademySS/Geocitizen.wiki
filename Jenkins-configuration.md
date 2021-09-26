@@ -109,3 +109,52 @@ When the Jenkins is ready page appears, click Start using Jenkins.
 [How to run terraform from Jenkins ? | Jenkins pipeline and Terraform integration | terraform CI/CD](https://www.youtube.com/watch?v=5jwYGCAr_pw&ab_channel=JavaHomeCloud)
 
 For install plugins manually :  Manage Jenkins > Manage Plugins & click on the bookmark **available**
+
+* Pipeline Plugin
+
+    https://plugins.jenkins.io/workflow-aggregator/ 
+
+* Git Plugin
+    
+    https://plugins.jenkins.io/git/
+
+* Maven Plugin
+
+    https://plugins.jenkins.io/maven-plugin/
+
+* Copy Artifact
+
+    https://plugins.jenkins.io/copyartifact/
+
+* Locale Plugin
+
+    https://plugins.jenkins.io/locale/
+
+* SSH Build Agents Plugin
+
+    https://plugins.jenkins.io/ssh-slaves/
+
+* Credentials Binding Plugin
+
+    https://plugins.jenkins.io/credentials-binding/
+
+## 6. Adding agents.
+* First, install `SSH Build Agents` Plugin, so you could connect to your agents using SSH.
+
+* Add credential for your agent. Choose `SSH Username with private key` kind. Add username of your agent(AWS instance or VM) and SSH private key.
+
+* Now go to `Build Executor Status`, you can see it in bottom left. Now you can see all your agents. To add new agent press `New Node` on the left.
+
+    ![Add new node](https://imgur.com/eCB1fSr.png)
+
+* Specify name for your new node(agent) and choose `Permanent Agent`, or you can copy, if you already have agents.
+    ![new node](https://imgur.com/zrRazWF.png)
+
+* Choose number of executores (do not choose more than your agent has cores.) You can leave `Usage` by default.
+    ![](https://imgur.com/uVSgmoJ.png)
+
+* `Launch method` choose `Launch agents via SSH`. In the `Host`, specify your agent's public IP or DNS name. Choose credentials, that you made before(in the previous steps). Choose `Manually trusted key Verification Strategy`. `Availability` keep by default. And press `Save` in the bottom.
+    ![](https://imgur.com/L6esay7.png)
+
+* In the bottom left you should see your new agent. Click on it and Relaunch.
+    ![](https://imgur.com/QJmzIgI.png)
