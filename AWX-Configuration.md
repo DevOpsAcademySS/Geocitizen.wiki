@@ -6,7 +6,7 @@
 ### AWX installation(old version)
 [Install AWX using Docker](https://www.youtube.com/watch?v=eZHk5VApyXE)
 
-I installed the new verison of AWX
+I installed the latest verison of AWX
     
 ![](https://imgur.com/UNcPa78.png)
 
@@ -60,3 +60,20 @@ Also you can check the logs of AWX
 
 # Executing AWX jobs with Jenkins
 
+## Installing and configuring Ansible Tower Plugin
+*   First you need to install [Ansible Tower Plugin](https://plugins.jenkins.io/ansible-tower/)
+* After Jenkins restart you need to add your Ansible Tower. Go to `Manage Jenkins > Configure System` and find `Ansible Tower`
+![](https://imgur.com/9onOgsh.png)
+
+* Create name for your Tower, add url to your AWX and add credentials (using credentials manager, add user name and password for AWX)
+
+## Creating Ansible Tower pipeline
+Now you need to create pipeline for Ansible Tower job. You can generate Ansible Tower command by using Pipeline Syntax:
+    ![](https://imgur.com/vB96CbH.png)
+
+After choosing everything you need you will get something like that (example):
+    ```
+    ansibleTower credential: 'aws-cred', inventory: 'geocitizen', jobTemplate: 'amazon_conf', jobType: 'run', removeColor: true, throwExceptionWhenFail: true, towerCredentialsId: 'awx-cred', towerServer: 'DevOpsSS-AWX'
+    ```
+
+This you can add to your pipeline to the `steps` and try to run your Jenkins job.
