@@ -1,5 +1,11 @@
-# [Install Sensu]
-## [Install the Sensu backend]
+### [Ports]
+Sensu backends require the following ports:
+port protocol
+2379 
+See the description in [Ports] tables in [Sensu Docs]
+
+# Install Sensu
+## Install the Sensu backend
 ### 1. [Download]
 For Ubuntu/Debian (or [else])
 ```
@@ -13,7 +19,7 @@ sudo apt-get install sensu-go-backend
 
 
 
+[Ports]:      <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#ports>
+[Sensu Docs]: <https://docs.sensu.io/>
+[Download]:   <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#1-download>
 
-[Download]:                  <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#1-download>
-[Install the Sensu backend]: <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#install-the-sensu-backend>
-[Install Sensu]:             <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#1-download>
