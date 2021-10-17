@@ -6,6 +6,7 @@ Sensu backends require the following ports:
 * 6060 HTTP/HTTPS
 * 8080 HTTP/HTTPS
 * 8081 WS/WSS
+
 The Sensu agent uses the following ports:
 * 3030 TCP/UDP
 * 3031 HTTP
