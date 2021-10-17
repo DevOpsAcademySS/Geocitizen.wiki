@@ -1,7 +1,15 @@
 ### [Ports]
 Sensu backends require the following ports:
-> port protocol
-> 2379 
+* 2379 gRPC protocol
+* 2380 gRPC
+* 3000 HTTP/HTTPS
+* 6060 HTTP/HTTPS
+* 8080 HTTP/HTTPS
+* 8081 WS/WSS
+The Sensu agent uses the following ports:
+* 3030 TCP/UDP
+* 3031 HTTP
+* 8125 UDP
 See the description in [Ports] tables in [Sensu Docs]
 
 # Install Sensu
