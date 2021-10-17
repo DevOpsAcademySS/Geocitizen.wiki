@@ -1,5 +1,6 @@
 ### [Ports]
 Sensu backends require the following ports:
+See the description in [Ports] tables in [Sensu Docs]
 * 2379 gRPC protocol
 * 2380 gRPC
 * 3000 HTTP/HTTPS
