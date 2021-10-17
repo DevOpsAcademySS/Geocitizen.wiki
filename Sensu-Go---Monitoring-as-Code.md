@@ -1,6 +1,6 @@
 ### [Ports]
 Sensu backends require the following ports:
-port protocol> 
+port protocol>
 2379 
 See the description in [Ports] tables in [Sensu Docs]
 
