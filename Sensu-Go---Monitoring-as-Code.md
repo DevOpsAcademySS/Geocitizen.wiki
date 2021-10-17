@@ -1,7 +1,7 @@
 # Install Sensu
 ## Install the Sensu backend
-### 1. Download
-For Ubuntu/Debian
+### 1. [Download]
+For Ubuntu/Debian (or [else])
 ```
 #Add the Sensu repository
 curl -s https://packagecloud.io/install/repositories/sensu/stable/script.deb.sh | sudo bash
@@ -9,4 +9,9 @@ curl -s https://packagecloud.io/install/repositories/sensu/stable/script.deb.sh 
 # Install the sensu-go-backend package
 sudo apt-get install sensu-go-backend
 ```
-See [here](https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#1-download) to Download the Sensu backend for other platforms.
+
+
+
+
+
+[Download]: <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#1-download>
