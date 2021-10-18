@@ -68,7 +68,7 @@ sensuctl configure -n --username 'YOUR_USERNAME' --password 'YOUR_PASSWORD' \
 ```
 Run `sensuctl config view` to view your user profile.
 
-## [Install Sensu agents]
+## Install Sensu agents
 We install Sensu agents on instances which want to monitor
 ### 1. Download
 ```
