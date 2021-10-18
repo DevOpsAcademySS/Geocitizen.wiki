@@ -17,7 +17,7 @@ See the description in [Ports] tables in [Sensu Docs]
 # Install Sensu
 ## Install the Sensu backend
 ### 1. [Download]
-For Ubuntu/Debian (or [else])
+For Ubuntu/Debian
 ```
 #Add the Sensu repository
 curl -s https://packagecloud.io/install/repositories/sensu/stable/script.deb.sh | sudo bash
@@ -25,11 +25,26 @@ curl -s https://packagecloud.io/install/repositories/sensu/stable/script.deb.sh 
 # Install the sensu-go-backend package
 sudo apt-get install sensu-go-backend
 ```
+Also you can [Download] it for other platforms.
+
+### 2. [Configure and start]
+
+```
+# Copy the config template from the docs
+sudo curl -L https://docs.sensu.io/sensu-go/latest/files/backend.yml -o /etc/sensu/backend.yml
+```
+To change backend addresso to `/etc/sensu/backend.yml` file, uncomment following lines
+```
+# Start sensu-backend using a service manager
+sudo service sensu-backend start
+
+# Verify that the backend is running
+service sensu-backend status
+```
 
 
-
-
-[Ports]:      <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#ports>
-[Sensu Docs]: <https://docs.sensu.io/>
-[Download]:   <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#1-download>
+[Ports]:               <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#ports>
+[Sensu Docs]:          <https://docs.sensu.io/>
+[Download]:            <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#1-download>
+[Configure and start]: <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#2-configure-and-start>
 
