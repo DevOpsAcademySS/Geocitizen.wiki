@@ -146,11 +146,12 @@ It might take a few moments after you create the check for the check to be sched
 sensuctl event list
 ```
 The response should list the `check_cpu check`, returning an OK status (`0`)
-## Create a check to monitor a webserver
+
 
 
 
 # [Send Slack alerts based on your check]
+
 # [Reduce alert fatigue]
 
 
