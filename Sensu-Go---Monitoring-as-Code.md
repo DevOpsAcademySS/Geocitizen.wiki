@@ -97,7 +97,6 @@ service sensu-agent start
 ```
 
 # [Create a check to monitor CPU usage]
-
 # [Send Slack alerts based on your check]
 # [Reduce alert fatigue]
 
