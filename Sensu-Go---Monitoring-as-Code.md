@@ -52,15 +52,52 @@ After starting the Sensu backend, open the web UI by visiting http://localhost:3
 
 
 ## [Install sensuctl]
-## [Install Sensu agents]
+To install sensuctl:
+```
+# Add the Sensu repository
+curl -s https://packagecloud.io/install/repositories/sensu/stable/script.deb.sh | sudo bash
 
+# Install the sensu-go-cli package
+sudo apt-get install sensu-go-cli
+```
+To start using sensuctl, run sensuctl configure and log in with your user credentials, namespace, and Sensu backend URL
+```
+sensuctl configure -n --username 'YOUR_USERNAME' --password 'YOUR_PASSWORD' \
+--namespace default \
+--url 'http://127.0.0.1:8080'
+```
+Run `sensuctl config view` to view your user profile.
+
+## [Install Sensu agents]
+We install Sensu agents on instances which want to monitor
+### 1. Download
+```
+# Add the Sensu repository
+curl -s https://packagecloud.io/install/repositories/sensu/stable/script.deb.sh | sudo bash
+
+# Install the sensu-go-agent package
+sudo apt-get install sensu-go-agent
+```
+### 2. Configure and start
+```
+# Copy the config template from the docs
+sudo curl -L https://docs.sensu.io/sensu-go/latest/files/agent.yml -o /etc/sensu/agent.yml
+```
+You can configure the Sensu agent with sensu-agent start flags (recommended) or an /etc/sensu/agent.yml file. The Sensu agent requires the --backend-url flag at minimum, but other useful configurations and templates are available.
 
 To change backend address to `/etc/sensu/backend.yml` file, uncomment following lines:
 ```
-
+backend-url:
+  - "ws://localhost:8081"
+```
+You may need to replace localhost with the hostname or IP address where the Sensu backend is running.
+```
+# Start sensu-agent using a service manager
+service sensu-agent start
 ```
 
 # [Create a check to monitor CPU usage]
+
 # [Send Slack alerts based on your check]
 # [Reduce alert fatigue]
 
