@@ -1,3 +1,4 @@
+# Install Sensu
 ### [Ports]
 Sensu backends require the following ports:
 * 2379 gRPC protocol
@@ -14,7 +15,6 @@ The Sensu agent uses the following ports:
 
 See the description in [Ports] tables in [Sensu Docs]
 
-# Install Sensu
 ## Install the Sensu backend
 We install the Sensu backend on instance which will perform the monitoring
 ### 1. [Download]
@@ -51,8 +51,8 @@ sensu-backend init
 After starting the Sensu backend, open the web UI by visiting http://localhost:3000. You may need to replace localhost with the hostname or IP address where the Sensu backend is running.
 
 
-## Install sensuctl
-
+## [Install sensuctl]
+## [Install Sensu agents]
 
 
 To change backend address to `/etc/sensu/backend.yml` file, uncomment following lines:
@@ -60,9 +60,17 @@ To change backend address to `/etc/sensu/backend.yml` file, uncomment following 
 
 ```
 
+# [Create a check to monitor CPU usage]
+# [Send Slack alerts based on your check]
+# [Reduce alert fatigue]
+
+
 [Ports]:               <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#ports>
 [Sensu Docs]:          <https://docs.sensu.io/>
 [Download]:            <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#1-download>
 [Configure and start]: <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#2-configure-and-start>
-[Initialize]: <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#3-initialize>
-https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#install-sensuctl
+[Initialize]:          <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#3-initialize>
+[Install sensuctl]:    <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#install-sensuctl>
+[Create a check to monitor CPU usage]: <https://docs.sensu.io/sensu-go/latest/observability-pipeline/observe-schedule/monitor-server-resources/>
+[Send Slack alerts based on your check]: <https://docs.sensu.io/sensu-go/latest/observability-pipeline/observe-process/send-slack-alerts/>
+[Reduce alert fatigue]: <https://docs.sensu.io/sensu-go/latest/observability-pipeline/observe-filter/reduce-alert-fatigue/>
