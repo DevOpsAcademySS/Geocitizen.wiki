@@ -96,9 +96,67 @@ You may need to replace localhost with the hostname or IP address where the Sens
 service sensu-agent start
 ```
 
-# [Create a check to monitor CPU usage]
+# [Monitor server resources with checks]
+We create a check to monitor CPU usage
+## Register dynamic runtime assets
+To register the Sensu CPU usage check dynamic runtime asset, sensu/check-cpu-usage:0.2.2, run:
+```
+sensuctl asset add sensu/check-cpu-usage:0.2.2 -r check-cpu-usage
+```
+This example uses the `-r` (rename) flag to specify a shorter name for the dynamic runtime asset: `check-cpu-usage`.
+
+Then, use this command to register the nagiosfoundation check plugin collection, which you’ll use later for your webserver check:
+```
+sensuctl asset add ncr-devops-platform/nagiosfoundation:0.5.2 -r nagiosfoundation
+```
+To confirm that both dynamic runtime assets are ready to use, run:
+```
+sensuctl asset list
+```
+## Configure entity subscriptions
+To add the system and webserver subscriptions to the entity the Sensu agent is observing, first find your agent entity name:
+```
+sensuctl entity list
+```
+The ID is the name of your entity.
+
+Replace <entity_name> with the name of your agent entity in the following sensuctl command. Run:
+```
+sensuctl entity update <entity_name>
+```
+* For `Entity Class`, press enter.
+* For `Subscriptions`, type `system,webserver` and press enter.
+
+## Create a check to monitor a server
+Now that the dynamic runtime assets are registered, create a check named check_cpu that runs the command check-cpu-usage -w 75 -c 90 with the check-cpu-usage dynamic runtime asset at an interval of 60 seconds for all entities subscribed to the system subscription. This check generates a warning event (-w) when CPU usage reaches 75% and a critical alert (-c) at 90%.
+```
+sensuctl check create check_cpu \
+--command 'check-cpu-usage -w 75 -c 90' \
+--interval 60 \
+--subscriptions system \
+--runtime-assets check-cpu-usage
+```
+To view the complete resource definition for check_cpu, run:
+```
+sensuctl check info check_cpu --format yaml
+```
+## Validate the CPU check
+It might take a few moments after you create the check for the check to be scheduled on the entity and the event to return to Sensu backend. Use sensuctl to view the event data and confirm that Sensu is monitoring CPU usage:
+```
+sensuctl event list
+```
+The response should list the `check_cpu check`, returning an OK status (`0`)
+## Create a check to monitor a webserver
+
+
+
 # [Send Slack alerts based on your check]
 # [Reduce alert fatigue]
+
+
+
+
+
 
 
 [Ports]:               <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#ports>
@@ -107,6 +165,6 @@ service sensu-agent start
 [Configure and start]: <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#2-configure-and-start>
 [Initialize]:          <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#3-initialize>
 [Install sensuctl]:    <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#install-sensuctl>
-[Create a check to monitor CPU usage]: <https://docs.sensu.io/sensu-go/latest/observability-pipeline/observe-schedule/monitor-server-resources/>
+[Monitor server resources with checks]: <https://docs.sensu.io/sensu-go/latest/observability-pipeline/observe-schedule/monitor-server-resources/>
 [Send Slack alerts based on your check]: <https://docs.sensu.io/sensu-go/latest/observability-pipeline/observe-process/send-slack-alerts/>
 [Reduce alert fatigue]: <https://docs.sensu.io/sensu-go/latest/observability-pipeline/observe-filter/reduce-alert-fatigue/>
