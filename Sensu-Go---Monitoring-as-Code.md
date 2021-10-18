@@ -16,6 +16,7 @@ See the description in [Ports] tables in [Sensu Docs]
 
 # Install Sensu
 ## Install the Sensu backend
+We install the Sensu backend on instance which will perform the monitoring
 ### 1. [Download]
 For Ubuntu/Debian
 ```
@@ -32,19 +33,36 @@ Also you can [Download] it for other platforms.
 ```
 # Copy the config template from the docs
 sudo curl -L https://docs.sensu.io/sensu-go/latest/files/backend.yml -o /etc/sensu/backend.yml
-```
-To change backend addresso to `/etc/sensu/backend.yml` file, uncomment following lines
-```
+
 # Start sensu-backend using a service manager
 sudo service sensu-backend start
 
 # Verify that the backend is running
 service sensu-backend status
 ```
+### 3. [Initialize]
+Replace \<username\> and \<password\> with the username and password you want to use:
+```
+export SENSU_BACKEND_CLUSTER_ADMIN_USERNAME=<username>
+export SENSU_BACKEND_CLUSTER_ADMIN_PASSWORD=<password>
+sensu-backend init
+```
+### 4. Open the web UI
+After starting the Sensu backend, open the web UI by visiting http://localhost:3000. You may need to replace localhost with the hostname or IP address where the Sensu backend is running.
 
+
+## Install sensuctl
+
+
+
+To change backend address to `/etc/sensu/backend.yml` file, uncomment following lines:
+```
+
+```
 
 [Ports]:               <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#ports>
 [Sensu Docs]:          <https://docs.sensu.io/>
 [Download]:            <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#1-download>
 [Configure and start]: <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#2-configure-and-start>
-
+[Initialize]: <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#3-initialize>
+https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#install-sensuctl
