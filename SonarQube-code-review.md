@@ -30,7 +30,7 @@ sudo systemctl status docker
 
 ## Install SonarQube with Docker
 ```
-docker volume create --name sonarqube_data`
+docker volume create --name sonarqube_data
 ```
 ```
 docker volume create --name sonarqube_logs
