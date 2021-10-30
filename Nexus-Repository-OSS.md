@@ -108,3 +108,4 @@ You need to open `port` `8081` for Nexus Repository OSS.
 > - [Ansible role for Nexus](https://github.com/ansible-ThoTeam/nexus3-oss)
 > - [Ansible Docker Collection](https://docs.ansible.com/ansible/latest/collections/community/docker/index.html)
 > - [Best Practices](https://guides.sonatype.com/repo3/technical-guides/nx-bp-proxies/)
+> - [Nexus Repository supported Repository/Registry formats documentation](https://help.sonatype.com/repomanager3/formats)
