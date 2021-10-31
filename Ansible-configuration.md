@@ -25,7 +25,7 @@ Write the following text in main.yml:
 
   roles:
     - { role: postgresql, when: ansible_distribution == 'Ubuntu' }
-    - { role: tomcat, when: ansible_distribution == 'Amazon' }```
+    - { role: tomcat, when: ansible_distribution == 'Amazon' }
 ```
 ## Create role
 In `roles` directory, run follow commands:
