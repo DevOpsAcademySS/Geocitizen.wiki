@@ -200,6 +200,7 @@ WantedBy=multi-user.target
 ```
 
  
-To run type:```
+To run type:
+```
 ansible-playbook -i inventory.txt main.yml
 ```
