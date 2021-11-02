@@ -1,0 +1,62 @@
+### Main Kubernetes Components:
+
+0. Container
+1. Pod (object which contains one or more working Containers)
+2. Deployment (set of identical Pods, which is needed for Auto Scaling and Container Image updates and which contains minimum set of working Pods)
+3. Service (provides access to Pods which run in Deployment, using: ClusterIP/NodePort/LoadBalancer/ExternalName)
+4. Nodes (servers)
+5. Cluster (logical association of servers (Nodes))
+
+([explanation](https://www.youtube.com/watch?v=ouKaU1B5eKM&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=7))
+
+> To start performing any commands with Kubernetes _cluster_, create it with any Kubernetes engine:
+> Azure,
+> [AWS](https://www.youtube.com/watch?v=EcVit2Y5ytg&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=3), 
+> [GCP](https://www.youtube.com/watch?v=ZHv1c64PXO4&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=4),
+> [start Minikube](https://minikube.sigs.k8s.io/docs/start/)
+> and have _kubectl_ [installed](https://kubernetes.io/ru/docs/tasks/tools/install-kubectl/)
+
+### Pod
+See nodes:
+```
+kubectl get nodes
+```
+See pods:
+```
+kubectl get pods
+```
+Run pod:
+```
+kubectl run {name} --image={image} --port={port}
+```
+> Example: `kubectl run hello --image=adv4000/k8sphp:latest --port=80 `
+
+If success, `pod/{name} created` message should be printed
+
+Then, see pods:
+```
+kubectl get pods
+```
+To delete pod, execute:
+```
+kubectl delete pods {name}
+```
+To see pod info:
+```
+kubectl describe pods {name}
+```
+To execute other commands, run:
+```
+kubectl exec {name} -- {command}
+```
+> For example, to print date of server, run:  `kubectl exec hello -- date`.
+> Or to interactively execute shell in server, run: `kubectl exec -it hello -- sh`
+
+To view pod logs, run:
+```
+kubectl logs {name}
+```
+To forward port from your machine (on which you run your kubectl commands) to pod port, run:
+```
+kubectl port-forward {name} {machine-port}:{pod-port}
+```
