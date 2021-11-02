@@ -101,7 +101,7 @@ sudo systemctl start nexus.service
 
 ---
 
-You need to open `port` `8081` for Nexus Repository OSS.
+You need to open `port` `8081` for Nexus Repository OSS and for example `port` `8085` for Private Docker Registry.
 
 > - [Repository Management](https://help.sonatype.com/repomanager3/repository-management)
 > - [Integration with Jenkins](https://help.sonatype.com/repomanager2/maven-and-other-build-tools/jenkins)
