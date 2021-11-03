@@ -19,5 +19,5 @@ Add section `[program:foo]` and below `command=/path/to/your/program`
 
 After modifying configuration file you need to restart **supervisord**
 Serch **pid** with commant: `ps aux | grep supervisor`, then `sudo kill -HUP PID_NUMBER`, to restart **supervisord**.
-Or usise **supervisorctl** `sudo supervisorctl reread`. To see the status: `sudo supervisorctl status`.
+Or usise **supervisorctl** `sudo supervisorctl reread && sudo supervisorctl reload`. To see the status: `sudo supervisorctl status`.
 
