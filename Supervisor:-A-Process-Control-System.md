@@ -8,14 +8,13 @@ It shares some of the same goals of programs like launchd, daemontools, and runi
 # [Instalation.](http://supervisord.org/installing.html#installing)
 
 # Creating a Configuration File
-Once the Supervisor installation has completed, run `echo_supervisord_conf`. This will print a “sample” Supervisor configuration file to your terminal’s stdout.
+Once the Supervisor installation has completed, run `echo_supervisord_conf > /etc/supervisord.conf`. **This won’t work if you do not have root access.** If you don’t have root access, or you’d rather not put the `supervisord.conf` file in `/etc/supervisord.conf`, you can place it in the current directory (`echo_supervisord_conf > supervisord.conf`) and start **supervisord** with the `-c` flag in order to specify the configuration file location.
 
-Once you see the file echoed to your terminal, reinvoke the command as `echo_supervisord_conf > /etc/supervisord.conf`. **This won’t work if you do not have root access.**
+Once you have a configuration file on your filesystem, you can begin modifying it to your liking. 
 
-If you don’t have root access, or you’d rather not put the `supervisord.conf` file in `/etc/supervisord.conf`, you can place it in the current directory (`echo_supervisord_conf > supervisord.conf`) and start **supervisord** with the `-c` flag in order to specify the configuration file location.
+# Add program to **supervisor**.
 
-For example, supervisord -c supervisord.conf. Using the `-c` flag actually is redundant in this case, because supervisord searches the current directory for a `supervisord.conf` before it searches any other locations for the file, but it will work. See Running Supervisor for more information about the `-c` flag.
+The program section will define a program that is run and managed when you invoke the supervisord command. To add a program, you’ll need to edit the supervisord.conf file.
+After modifying configuration file you need to restart **supervisord**
+Serch **pid** with commant: `ps aux | grep supervisor`, then `sudo kill -HUP PID_NUMBER`, to restart **supervisord**.
 
-Once you have a configuration file on your filesystem, you can begin modifying it to your liking.
-
-To restart **supervisord** first of all serch **pid** with commant: `ps aux | grep supervisor`, then `sudo kill -HUP PID_NUMBER`.
