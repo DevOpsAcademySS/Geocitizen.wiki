@@ -1,0 +1,21 @@
+# Short about:
+
+**Supervisor** is a client/server system that allows its users to monitor and control a number of processes on UNIX-like operating systems.
+The supervisor can run a script or binary as a process.
+
+It shares some of the same goals of programs like launchd, daemontools, and runit. Unlike some of these programs, it is not meant to be run as a substitute for init as “process id 1”. Instead it is meant to be used to control processes related to a project or a customer, and is meant to start like any other program at boot time.
+
+# [Instalation.](http://supervisord.org/installing.html#installing)
+
+# Creating a Configuration File
+Once the Supervisor installation has completed, run `echo_supervisord_conf`. This will print a “sample” Supervisor configuration file to your terminal’s stdout.
+
+Once you see the file echoed to your terminal, reinvoke the command as `echo_supervisord_conf > /etc/supervisord.conf`. **This won’t work if you do not have root access.**
+
+If you don’t have root access, or you’d rather not put the `supervisord.conf` file in `/etc/supervisord.conf`, you can place it in the current directory (`echo_supervisord_conf > supervisord.conf`) and start **supervisord** with the `-c` flag in order to specify the configuration file location.
+
+For example, supervisord -c supervisord.conf. Using the `-c` flag actually is redundant in this case, because supervisord searches the current directory for a `supervisord.conf` before it searches any other locations for the file, but it will work. See Running Supervisor for more information about the `-c` flag.
+
+Once you have a configuration file on your filesystem, you can begin modifying it to your liking.
+
+To restart **supervisord** first of all serch **pid** with commant: `ps aux | grep supervisor`, then `sudo kill -HUP PID_NUMBER`.
