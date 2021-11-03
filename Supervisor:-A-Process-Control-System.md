@@ -8,11 +8,14 @@ It shares some of the same goals of programs like launchd, daemontools, and runi
 # [Instalation.](http://supervisord.org/installing.html#installing)
 
 # Creating a Configuration File
-Once the Supervisor installation has completed, run `echo_supervisord_conf > /etc/supervisord.conf`. **This won’t work if you do not have root access.** If you don’t have root access, or you’d rather not put the `supervisord.conf` file in `/etc/supervisord.conf`, you can place it in the current directory (`echo_supervisord_conf > supervisord.conf`) and start **supervisord** with the `-c` flag in order to specify the configuration file location.
+Once the Supervisor installation has completed, run `echo_supervisord_conf > /etc/supervisord.conf`, this command will add config template.  **This won’t work if you do not have root access.** If you don’t have root access, or you’d rather not put the `supervisord.conf` file in `/etc/supervisord.conf`, you can place it in the current directory (`echo_supervisord_conf > supervisord.conf`) and start **supervisord** with the `-c` flag in order to specify the configuration file location.
 
 Once you have a configuration file on your filesystem, you can begin modifying it to your liking. 
 
 # Add program to **supervisor**.
+
+The program section will define a program that is run and managed when you invoke the supervisord command. To add a program, you’ll need to edit the `supervisord.conf` file.
+Add section `[program:foo]` and below `command=/path/to/your/program`
 
 The program section will define a program that is run and managed when you invoke the supervisord command. To add a program, you’ll need to edit the supervisord.conf file.
 After modifying configuration file you need to restart **supervisord**
