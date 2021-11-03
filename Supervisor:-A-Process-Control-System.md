@@ -35,5 +35,9 @@ To limit log size : `stdout_logfile_maxbytes=50KB`.
 
 After modifying configuration file you need to restart **supervisord**
 Serch **pid** with commant: `ps aux | grep supervisor`, then `sudo kill -HUP PID_NUMBER`, to restart **supervisord**.
-Or usise **supervisorctl** `sudo supervisorctl reread && sudo supervisorctl reload`. To see the status: `sudo supervisorctl status`.
+Or use **supervisorctl** `sudo supervisorctl reread && sudo supervisorctl reload`. 
+
+To see the status: `sudo supervisorctl status`.
+
+Restart proces: `sudo supervisorctl restart PROCESS_NAME`, or restart all processes `sudo supervisorctl restart all`.
 
