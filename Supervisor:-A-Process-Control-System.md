@@ -9,7 +9,7 @@ It shares some of the same goals of programs like launchd, daemontools, and runi
 
 For Debian|Ubuntu `sudo apt install supervisor` or for RedHat|Centos `sudo yum install supervisor`.
 
-Config will meike automaticaly: /etc/supervisor/supervisord.conf
+Config will be created automatically: /etc/supervisor/supervisord.conf
  
 Or see official documentation: [install](http://supervisord.org/installing.html#installing-to-a-system-with-internet-access)
 
