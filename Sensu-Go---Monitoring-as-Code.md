@@ -1,4 +1,5 @@
 # Install Sensu
+This installation guide describes how to install the Sensu backend, Sensu agent, and sensuctl command line tool.
 ### [Ports]
 Sensu backends require the following ports:
 * 2379 gRPC protocol
