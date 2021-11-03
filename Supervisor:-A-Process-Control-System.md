@@ -11,7 +11,7 @@ Installing With Pip
 Supervisor can be installed with pip install:
 
 `pip install supervisor`
-
+Or see official documentation: [install](http://supervisord.org/installing.html#installing-to-a-system-with-internet-access)
 ### Installing a Distribution Package
 
 # Creating a Configuration File
