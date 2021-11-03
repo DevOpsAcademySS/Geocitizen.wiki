@@ -17,7 +17,6 @@ Once you have a configuration file on your filesystem, you can begin modifying i
 The program section will define a program that is run and managed when you invoke the supervisord command. To add a program, you’ll need to edit the `supervisord.conf` file.
 Add section `[program:foo]` and below `command=/path/to/your/program`
 
-The program section will define a program that is run and managed when you invoke the supervisord command. To add a program, you’ll need to edit the supervisord.conf file.
 After modifying configuration file you need to restart **supervisord**
 Serch **pid** with commant: `ps aux | grep supervisor`, then `sudo kill -HUP PID_NUMBER`, to restart **supervisord**.
 Or usise **supervisorctl** `sudo supervisorctl reread`. To see the status: `sudo supervisorctl status`.
