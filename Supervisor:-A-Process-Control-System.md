@@ -25,8 +25,11 @@ Once you have a configuration file on your filesystem, you can begin modifying i
 
 The program section will define a program that is run and managed when you invoke the supervisord command. To add a program, you’ll need to edit the `supervisord.conf` file.
 Add section `[program:foo]` and below `command=/path/to/your/program`.
+
 For logging stdout in file add below `stdout_logfile=/home/kbob/Desktop/ping.log`.
+
 For logging stderr in file add below `stderr_logfile=/home/kbob/Desktop/ping_err.log`.
+
 To limit log size : `stdout_logfile_maxbytes=50KB`.
 
 
