@@ -11,19 +11,6 @@ For Debian|Ubuntu `sudo apt install supervisor` or for RedHat|Centos `sudo yum i
 
 Config will meike automaticaly: /etc/supervisor/supervisord.conf
  
-
-# Installing With Pip.
-
-Supervisor can be installed with pip install:
-
-`pip install supervisor`
-
-### Creating a Configuration File
-
-Once the Supervisor installation has completed, run `echo_supervisord_conf > /etc/supervisord.conf`, this command will add config template.  **This won’t work if you do not have root access.** If you don’t have root access, or you’d rather not put the `supervisord.conf` file in `/etc/supervisord.conf`, you can place it in the current directory (`echo_supervisord_conf > supervisord.conf`) and start **supervisord** with the `-c` flag in order to specify the configuration file location.
-
-Once you have a configuration file on your filesystem, you can begin modifying it to your liking. 
-
 Or see official documentation: [install](http://supervisord.org/installing.html#installing-to-a-system-with-internet-access)
 
 # Add program to **supervisor**.
