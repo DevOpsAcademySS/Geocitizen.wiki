@@ -1,1 +1,1 @@
-[Supervisor: A Process Control System, install & setup](https://github.com/DevOpsAcademySS/Geocitizen/wiki/Supervisor:-A-Process-Control-System#short-about)
+[Supervisor: A Process Control System. Install & setup](https://github.com/DevOpsAcademySS/Geocitizen/wiki/Supervisor:-A-Process-Control-System#short-about)
