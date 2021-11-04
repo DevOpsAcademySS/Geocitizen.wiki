@@ -1,4 +1,4 @@
-# If the supervisor returns the **BACKOFF** status with the error **Exited too quickly (process log may have details)**, check the config `supervisord.conf`. 
+# If the supervisor returns the _BACKOFF_ status with the error _Exited too quickly (process log may have details)_, check the config `supervisord.conf`. 
 
 This problem can occur if the process being started was running a shell script.
 
