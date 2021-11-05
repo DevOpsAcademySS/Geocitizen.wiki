@@ -1,3 +1,8 @@
+Why do we need [SonarQube](https://www.sonarqube.org/) code review?
+- to write cleaner and safer code
+- to find bugs more quickly
+
+
 ## Install Docker
 from [DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04-ru)
 
