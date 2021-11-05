@@ -1,5 +1,7 @@
 # why do we need that?
-to be able to deploy the site quickly
+- to deploy the site quickly
+  - that can be useful in case of it`s fail. we can deploy it again using source code quickly and simply.
+  - to make sure there are no mistakes in the settings. having adjusted one pipeline we do not need to create or follow the instructions many times
 
 firstly, we need to 
 ### 1. find out how to deploy it manually.
