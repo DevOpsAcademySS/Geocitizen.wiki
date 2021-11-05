@@ -1,7 +1,7 @@
 ## Infrastructure preparation
 1. **Install [Minikube](https://kubernetes.io/uk/docs/tasks/tools/install-minikube/) or [gcloud](https://cloud.google.com/sdk/docs/install)**
 
-1. **[Installing kubectl](https://kubernetes.io/ru/docs/tasks/tools/install-kubectl/)**
+1. **Install [kubectl](https://kubernetes.io/ru/docs/tasks/tools/install-kubectl/)**
 
 1. **Install and configure Docker**
 
@@ -10,7 +10,7 @@
    sudo usermod -aG docker $USER
    ```
 
-1. **Create a cluster**
+1. **Create cluster**
 
    Using minikube:
    `minikube start`
