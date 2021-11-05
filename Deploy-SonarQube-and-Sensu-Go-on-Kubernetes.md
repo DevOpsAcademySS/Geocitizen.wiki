@@ -36,7 +36,7 @@ kubectl port-forward $POD_NAME 8080:9000 -n sonarqube
 
    ```shell
    $ kubectl create namespace sensu-example
-   $ kubectl --namespace sensu-example apply -f sensugo.yml
+   $ kubectl --namespace sensu-example apply -f [sensugo.yml](https://git.io/JPpw8)
    ```
 
 1. **Verify your Sensu staging environment**.
