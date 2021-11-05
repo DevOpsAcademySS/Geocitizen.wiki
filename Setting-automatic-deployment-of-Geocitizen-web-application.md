@@ -30,7 +30,10 @@ its repository`s [readme] says:
 > # 
 ### 2. then, if there are no bugs, we can try to automate the deployment
 
-to do that, we need 
+to do that, we need
+- automate web and database servers deployment (using terraform)
+- automate site deployment on servers (using ansible)
+- automate both deployment (using jenkins)
 
 
 to deploy project on local computer, you can use
