@@ -1,7 +1,7 @@
 ## Infrastructure preparation
-1. Install [Minikube](https://kubernetes.io/uk/docs/tasks/tools/install-minikube/) or [gcloud](https://cloud.google.com/sdk/docs/install)
+1. **Install [Minikube](https://kubernetes.io/uk/docs/tasks/tools/install-minikube/) or [gcloud](https://cloud.google.com/sdk/docs/install)**
 
-1. [Installing kubectl](https://kubernetes.io/ru/docs/tasks/tools/install-kubectl/)
+1. **[Installing kubectl](https://kubernetes.io/ru/docs/tasks/tools/install-kubectl/)**
 
 1. **Install and configure Docker**
 
