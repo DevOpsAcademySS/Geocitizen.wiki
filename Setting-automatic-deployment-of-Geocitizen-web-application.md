@@ -36,7 +36,7 @@ to do that, we need
 - automate both deployment (using jenkins)
 
 
-to deploy project on local computer, you can use
+not to deploy and check project on local computer, you can use
 - code review: (using [sonarqube](https://github.com/DevOpsAcademySS/Geocitizen/wiki/SonarQube-code-review), for example)
 
 how to know ["What option best describes your build?"](https://imgur.com/0FqmqFc)?
