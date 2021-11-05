@@ -1,8 +1,22 @@
-## Create a cluster on GCP
+## infrastructure preparation
+1. Install [Minikube](https://kubernetes.io/uk/docs/tasks/tools/install-minikube/) or [gcloud](https://cloud.google.com/sdk/docs/install)
 
-To create a new cluster using a specific release channel, run the following command:
+1. [Installing kubectl](https://kubernetes.io/ru/docs/tasks/tools/install-kubectl/)
 
-`gcloud container clusters create test`
+1. **Install and configure Docker**
+
+   ```
+   sudo apt install docker.io
+   sudo usermod -aG docker $USER
+   ```
+
+1. **Create a cluster**
+
+   Using minikube:
+   `minikube start`
+
+   Using GCP:
+   `gcloud container clusters create test`
 
 ## Deploy SonarQube
 
