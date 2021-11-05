@@ -28,7 +28,7 @@ its repository`s [readme] says:
 > - then repeat 3rd step of `build and deploy`  
 > 
 > # 
-then, if there are no bugs, we can try to automate the deployment
+### 2. then, if there are no bugs, we can try to automate the deployment
 
 to do that, we need 
 
