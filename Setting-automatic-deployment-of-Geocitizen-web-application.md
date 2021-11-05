@@ -34,7 +34,8 @@ if you want do deploy a virtual machine in cloud, use [AWS] or [GCP], etc.
 > - then repeat 3rd step of `build and deploy`  
 > 
 > # 
-### 2. then, if there are no bugs, we can try to automate the deployment
+then, if there are no bugs, we can try to
+### 2. automate the deployment
 
 to do that, we need
 - automate web and database servers deployment (using [Terraform])
