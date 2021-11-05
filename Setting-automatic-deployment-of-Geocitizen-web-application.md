@@ -1,44 +1,40 @@
-# why do we need that?
-- to deploy the site quickly
+# Why do we need that?
+- To deploy the site quickly
   - that can be useful in case of it`s fail. we can deploy it again using source code quickly and simply.
   - to make sure there are no mistakes in the settings. having adjusted one pipeline we do not need to create or follow the instructions many times
 
-firstly, we need to 
-### 1. find out how to deploy it manually.
-to do that, we can ask its developers or look for reference on it.
-there is an instruction in its repository`s [readme] (the reference is also copied to end of the runbook)
-we recommend you to deploy the application on a virtual server.
-to deploy a virtual server on your own computer, you can use VirtualBox or other tool.
-if you want do deploy a virtual machine in cloud, use [AWS] or [GCP], etc.
+Firstly, we need to 
+### 1. Find out how to deploy it manually.
+To do that, we can ask its developers or look for reference on it.
+There is an instruction in its repository`s [readme] (the reference is also copied to end of the runbook).
+We recommend you to deploy the application on a virtual server.
+To deploy a virtual server on your own computer, you can use VirtualBox or other tool.
+If you want do deploy a virtual machine in cloud, use [AWS] or [GCP], etc.
 
 We used [GCP].
 #
-in order not to check code manually deploying the project on your own computer, you can...
+In order not to check code manually deploying the project on your own computer, you can...
 ### check the code using code review
-we used [sonarqube](https://github.com/DevOpsAcademySS/Geocitizen/wiki/SonarQube-code-review), for example.
+We used [sonarqube](https://github.com/DevOpsAcademySS/Geocitizen/wiki/SonarQube-code-review), for example.
 
 It builds the project and does code overview.
 It analysing code and views Bugs, Vulnerabilities, Reviews Hotspots, Code Smells, Coverage, Duplications and counts Lines graphically and percentagely.
 
-? how to know ["What option best describes your build?"](https://imgur.com/0FqmqFc)?
+How to know ["What option best describes your build?"](https://imgur.com/0FqmqFc)?
 - ask developers
 - see reference
-> in the first row of reference (showed above), in system requirements list, we see maven. so we can choose maven
+> In the first row of reference (showed above), in system requirements list, we see maven. so we can choose maven
 - see code
-> there we found a file named pom.xml (POM stands for "Project Object Model". It is an XML representation of a Maven project held in a file named pom.xml), so click "Maven"
+> There we found a file named pom.xml (POM stands for "Project Object Model". It is an XML representation of a Maven project held in a file named pom.xml), so click "Maven"
 
-Next, clone app`s repo on your machine (in our case, it is ubuntu server on GCP):
+1) To test, clone app`s repo on your machine (in our case, it is ubuntu server on GCP):
 ```
 git clone https://github.com/nromanen/Ch-058.git; cd Ch-058
 ```
-result: https://imgur.com/bLdywNL
-Then, execute the Scanner for Maven. You will be given a command https://imgur.com/98XuZqg
-```
-mvn clean verify sonar:sonar \
-  -Dsonar.projectKey=geocitizen \
-  -Dsonar.host.url=http://35.228.75.94:9000 \
-  -Dsonar.login=f5841d0f7a9a944ad20af2aea6c88fde37d858e8
-```
+result if success: https://imgur.com/bLdywNL
+
+2) Then, execute the Scanner for Maven. You will be given a command (like this: https://imgur.com/98XuZqg) to run in your project's folder.
+If there is nothing installed on the server, you`ll be notified that maven is not installed. the result can be like: https://imgur.com/eTZ2Q6M
 
 
 
