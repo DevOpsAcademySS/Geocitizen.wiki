@@ -32,11 +32,11 @@ kubectl port-forward $POD_NAME 8080:9000 -n sonarqube
 ## Deploy Sensu Go
 1. **Deploy a Sensu staging environment (Kubernetes Statefulset).**
 
-   Create a Sensu namespace and deploy a Sensu cluster using `kubectl`:
+   Create [`sensugo.yml`](https://git.io/JPpw8) and deploy a Sensu cluster using `kubectl`:
 
    ```shell
    $ kubectl create namespace sensu-example
-   $ kubectl --namespace sensu-example apply -f [sensugo.yml](https://git.io/JPpw8)
+   $ kubectl --namespace sensu-example apply -f sensugo.yml
    ```
 
 1. **Verify your Sensu staging environment**.
