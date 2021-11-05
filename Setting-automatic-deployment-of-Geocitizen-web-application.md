@@ -6,7 +6,11 @@
 firstly, we need to 
 ### 1. find out how to deploy it manually.
 to do that, we can ask its developers or look for reference on it.
-its repository`s [readme] says:
+there is an instruction in its repository`s [readme].
+we recommend you to deploy it on a virtual server.
+to deploy a virtual server on your own computer, you can use VirtualBox or other tool.
+if you want do deploy a virtual machine in cloud, use [AWS] or [GCP], etc.
+
 > ___build and deploy (ubuntu16, git2, maven3, tomcat9)___
 > 1) `git clone https://github.com/nromanen/Ch-058.git; cd Ch-058`
 > 1) in config file [`~/Ch-058/src/main/resources/application.properties`](https://git.io/vA4Sw)
@@ -33,13 +37,12 @@ its repository`s [readme] says:
 ### 2. then, if there are no bugs, we can try to automate the deployment
 
 to do that, we need
-- automate web and database servers deployment (using terraform)
-- automate site deployment on servers (using ansible)
-- automate both deployment (using jenkins)
+- automate web and database servers deployment (using [Terraform])
+- automate site deployment on servers (using [Ansible])
+- automate both deployment (using [Jenkins])
 
-
-not to deploy and check project on local computer, you can use
-- code review: (using [sonarqube](https://github.com/DevOpsAcademySS/Geocitizen/wiki/SonarQube-code-review), for example)
+in order not to deploy the project on your own computer, you can:
+- check the code using code review: (using [sonarqube](https://github.com/DevOpsAcademySS/Geocitizen/wiki/SonarQube-code-review), for example)
 
 how to know ["What option best describes your build?"](https://imgur.com/0FqmqFc)?
 - ask developers
@@ -50,7 +53,9 @@ in the first row of reference, in system requirements list, we see maven. so we 
 
 there we found a file named pom.xml (POM stands for "Project Object Model". It is an XML representation of a Maven project held in a file named pom.xml), so click "Maven"
 
-
-
-
+[AWS]: <https://docs.aws.amazon.com/efs/latest/ug/gs-step-one-create-ec2-resources.html>
+[GCP]: <https://cloud.google.com/compute/docs/instances/create-start-instance>
+[Terraform]: <https://github.com/DevOpsAcademySS/Geocitizen/wiki/Terraform-configuration>
+[Ansible]: <https://github.com/DevOpsAcademySS/Geocitizen/wiki/Ansible-configuration>
+[Jenkins]: <>
 [readme]: <https://github.com/DevOpsAcademySS/Geocitizen#readme>
