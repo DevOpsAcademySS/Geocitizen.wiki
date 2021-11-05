@@ -2,7 +2,7 @@
 to be able to deploy the site quickly
 
 firstly, we need to 
-### find out how to deploy it manually.
+### 1. find out how to deploy it manually.
 to do that, we can ask its developers or look for reference on it.
 its repository`s [readme] says:
 > ___build and deploy (ubuntu16, git2, maven3, tomcat9)___
