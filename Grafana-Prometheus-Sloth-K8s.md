@@ -108,8 +108,7 @@
 
     You can check it here: [ `k8s-getting-started.yml` ](https://github.com/day4me/devops21/blob/main/k8s-getting-started.yml)
     
-    
-    ![**Comment:**](http://placehold.it/size/background-hex/foreground-hex?text=a123)
+    **Comment:**
 
     *All this labels added so Prometheus will see your new SLO rule.*
 
@@ -120,7 +119,7 @@
     *To get list of existing rules:*
 
     `kubectl get prometheusrules -n monitoring`
-    (http://placehold.it/size/background-hex/foreground-hex?text=a123)
+    
 8. Deploy example SLO
     
     Now you can deploy your edited `k8s-getting-started.yml`, you can do it with command:
