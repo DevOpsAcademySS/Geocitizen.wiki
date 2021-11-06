@@ -1,6 +1,8 @@
 1. Why do we need it?
 1. Install SonarQube with Docker
 1. Install SonarQube with Ansible
+1. How to use?
+
 
 ## Why do we need [SonarQube](https://www.sonarqube.org/) code review?
 - to write cleaner and safer code
@@ -37,6 +39,7 @@ docker volume create --name sonarqube_extensions
 docker run --rm -p 9000:9000 -v sonarqube_extensions:/opt/sonarqube/extensions sonarqube
 ```
 Go to [http://localhost:9000](http://localhost:9000) to view 
+
 
 ## Install SonarQube in Docker using Ansible
 [Install Ansible](https://github.com/DevOpsAcademySS/Geocitizen/wiki/Ansible-configuration#install-ansible-on-ubuntu), then write playbook:
@@ -116,3 +119,7 @@ mkdir roles/docker roles/docker/tasks roles/sonarqube roles/sonarqube/tasks role
 ---
 sonar_image: sonarqube:latest
 ```
+
+
+## How to use?
+See [slides](https://softserve.academy/mod/resource/view.php?id=7270), №17.
