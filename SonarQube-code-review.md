@@ -11,7 +11,13 @@ SonarQube™ software (previously known as “Sonar”) is an open source projec
 It is distributed under license LGPL v3. 1
 
 SonarQube covers the 7 axes of code quality:
-- 
+- Potential Bugs
+- Architecture and Design
+- Duplications
+- Comments
+- Coding rules
+- Unit tests
+- Complexity
 
 
 
