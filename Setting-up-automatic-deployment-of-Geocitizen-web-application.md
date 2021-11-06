@@ -1,24 +1,35 @@
-# Why do we need that?
+1. [Why do we need to automate the deployment?](#why-we-need)
+2. 
+
+## Why do we need that? <a name="why-we-need"></a>
 - To deploy the site quickly
   - that can be useful in case of it`s fail. we can deploy it again using source code quickly and simply.
   - to make sure there are no mistakes in the settings. having adjusted one pipeline we do not need to create or follow the instructions many times
 
 Firstly, we need to 
-### 1. Find out how to deploy it manually.
+## Find out how to deploy site manually.
 To do that, we can ask its developers or look for reference on it.
+
 There is an instruction in its repository`s [readme] (the reference is also copied to end of the runbook).
+
 We recommend you to deploy the application on a virtual server.
+
 To deploy a virtual server on your own computer, you can use VirtualBox or other tool.
+
 If you want do deploy a virtual machine in cloud, use [AWS] or [GCP], etc.
 
 We used [GCP].
+
 #
+
 In order not to check code manually deploying the project on your own computer, you can...
-### check the code using code review
+
+## Check the code using code review
 We used [sonarqube](https://github.com/DevOpsAcademySS/Geocitizen/wiki/SonarQube-code-review), for example.
 
 It builds the project and does code overview.
-It analysing code and views Bugs, Vulnerabilities, Reviews Hotspots, Code Smells, Coverage, Duplications and counts Lines graphically and percentagely.
+
+It analyses code and views Bugs, Vulnerabilities, Reviews Hotspots, Code Smells, Coverage, Duplications and counts Lines graphically and percentagely.
 
 How to know ["What option best describes your build?"](https://imgur.com/0FqmqFc)?
 - ask developers
