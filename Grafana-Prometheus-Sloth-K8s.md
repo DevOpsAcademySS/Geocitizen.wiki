@@ -1,11 +1,16 @@
 # Deploying Grafana, Prometheus and Sloth on GCP Kubernetes cluster.
 
 1. Deploy default K8s cluster on GCP.
-[Deploy K8s cluster on GCP](https://www.youtube.com/watch?v=ZHv1c64PXO4&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=5)
+
+    [Deploy K8s cluster on GCP](https://www.youtube.com/watch?v=ZHv1c64PXO4&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=5)
+
 2. Create namespace `monitoring` (you can choose different name)
-`kubectl create namespace monitoring`
+
+    `kubectl create namespace monitoring`
+
 3. Install kube-prometheus-stack using helm chart
-https://artifacthub.io/packages/helm/prometheus-community/kube-prometheus-stack
+    
+    https://artifacthub.io/packages/helm/prometheus-community/kube-prometheus-stack
 
     ```
     helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
