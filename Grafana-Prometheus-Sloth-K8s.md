@@ -53,7 +53,7 @@
     ![pass](https://imgur.com/uXehGnI.png)
 
     Now check Prometheus web page.
-    Get the name of Grafana service (it gonna look like this *\<your helm install name\>-kube-prometheus-stack-prometheus*):
+    Get the name of Prometheus service (it gonna look like this *\<your helm install name\>-kube-prometheus-stack-prometheus*):
 
     `kubectl get svc -n monitoring`
 
