@@ -79,7 +79,6 @@ mkdir roles/docker roles/docker/tasks roles/sonarqube roles/sonarqube/tasks role
 `roles/docker/tasks/main.yml`:
 ```
 ---
-# tasks file for DockerOnUbuntu
 - name: Install aptitude using apt
   apt:
     name: aptitude
