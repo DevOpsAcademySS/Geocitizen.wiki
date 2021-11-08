@@ -132,3 +132,5 @@ Close the [notification](https://imgur.com/NI2Vnfl) about non-secure passwords a
 Next, in [`How do you want to create your project?`](https://imgur.com/jKWlbda) choose [`Manually`](https://imgur.com/TnUbYtB).
 
 In [`Create a project`](https://imgur.com/OCkytsh), [set up](https://imgur.com/64KWkwG) `Project display name` and `Project key`.
+
+In [`How do you want to analyze your repository?`](https://imgur.com/dV1ursu) choose [`Locally`](https://imgur.com/WYDYrer). 
