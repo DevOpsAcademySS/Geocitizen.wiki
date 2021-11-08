@@ -49,7 +49,7 @@ Go to [http://localhost:9000](http://localhost:9000) to view
 [defaults]
 host_key_checking = false
 inventory         = ./hosts.txt
-private_key_file  = /home/user/.ssh/your_private_rsa
+private_key_file  = /home/user/.ssh/your_public_rsa
 deprecation_warnings = False
 ```
 `hosts.txt`:
