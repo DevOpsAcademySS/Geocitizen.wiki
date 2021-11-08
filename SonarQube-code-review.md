@@ -124,12 +124,11 @@ sonar_image: sonarqube:latest
 [Images](https://imgur.com/a/S2Se4AW) tutorial
 > we are describing Version 9.1 usage here. Next versions` UIs can vary
 
-
-[Wait](https://imgur.com/IO0U0Un) until SonarQube [starts](https://imgur.com/YsfAyZz) on [ip:9090](http://localhost:9000). It may take some time (2-5min).
+After ansible playbook finishes, [wait](https://imgur.com/IO0U0Un) until SonarQube [starts](https://imgur.com/YsfAyZz) on [ip:9090](http://localhost:9000). It may take some time (2-5min).
 
 #### Log in
 * Log in using [`admin`-`admin`](https://imgur.com/2vM8hgv) creds.
-* Close the [notification](https://imgur.com/NI2Vnfl) about non-secure passwords and [update](https://imgur.com/qJGKEua) your password (Old Password is `admin`).
+* Ignore the [notification](https://imgur.com/NI2Vnfl) about non-secure passwords and [update](https://imgur.com/qJGKEua) your password (Old Password is `admin`).
 
 #### Create your project
 * In [`How do you want to create your project?`](https://imgur.com/jKWlbda) choose [`Manually`](https://imgur.com/TnUbYtB).
@@ -139,7 +138,8 @@ sonar_image: sonarqube:latest
 In [`How do you want to analyze your repository?`](https://imgur.com/dV1ursu) choose [`Locally`](https://imgur.com/WYDYrer). 
 * [Provide](https://imgur.com/1NNqGIA) a [token](https://imgur.com/lkjKHN2) and save your token as text somewhere. 
 * Press `Continue`. 
-* Choose [What option best describes your build?](https://imgur.com/eZxjE9s), get the [command](https://imgur.com/iXVChvu) and run it in your project's folder.
+* Choose [What option best describes your build?](https://imgur.com/eZxjE9s) and follow the instrunctions.
+With `Maven`, get the [command](https://imgur.com/iXVChvu) and run it in your project's folder.
 
 Is my analysis done?
 - If your analysis is successful, this page will automatically refresh in a few moments.
