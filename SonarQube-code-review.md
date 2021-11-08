@@ -121,6 +121,7 @@ sonar_image: sonarqube:latest
 
 
 ## How to use?
+(we are describing Version 9.1 usage here. Next versions` UIs can vary)
 See [slides](https://softserve.academy/mod/resource/view.php?id=7270), №17.
 
 [Wait](https://imgur.com/IO0U0Un) until SonarQube [starts](https://imgur.com/YsfAyZz) on [ip:9090](http://ip:9000). It may take some time (2-5min).
@@ -134,3 +135,8 @@ Next, in [`How do you want to create your project?`](https://imgur.com/jKWlbda) 
 In [`Create a project`](https://imgur.com/OCkytsh), [set up](https://imgur.com/64KWkwG) `Project display name` and `Project key`.
 
 In [`How do you want to analyze your repository?`](https://imgur.com/dV1ursu) choose [`Locally`](https://imgur.com/WYDYrer). 
+
+### [`Analyze your project`](https://imgur.com/1NNqGIA):
+* [Provide a token](https://imgur.com/lkjKHN2) and save your token as text somewhere. 
+* Press `Continue`. 
+* Choose [What option best describes your build?](https://imgur.com/eZxjE9s)
