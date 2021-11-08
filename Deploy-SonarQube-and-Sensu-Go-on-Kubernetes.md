@@ -27,8 +27,10 @@ helm repo add sonarqube https://SonarSource.github.io/helm-chart-sonarqube
 helm repo update
 kubectl create namespace sonarqube
 helm upgrade --install -n sonarqube sonarqube sonarqube/sonarqube
+export POD_NAME=$(kubectl get pods --namespace sonarqube -l "app=sonarqube,release=sonarqube" -o jsonpath="{.items[0].metadata.name}")
 kubectl port-forward $POD_NAME 8080:9000 -n sonarqube
 ```
+Check it by [localhost:3000](http://127.0.0.1:3000/)
 ## Deploy Sensu Go
 1. **Deploy a Sensu staging environment (Kubernetes Statefulset).**
 
