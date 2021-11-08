@@ -139,4 +139,4 @@ In [`How do you want to analyze your repository?`](https://imgur.com/dV1ursu) ch
 ### [`Analyze your project`](https://imgur.com/1NNqGIA):
 * [Provide a token](https://imgur.com/lkjKHN2) and save your token as text somewhere. 
 * Press `Continue`. 
-* Choose [What option best describes your build?](https://imgur.com/eZxjE9s)
+* Choose [What option best describes your build?](https://imgur.com/eZxjE9s), get the [command](https://imgur.com/iXVChvu) and run it in your project's folder.
