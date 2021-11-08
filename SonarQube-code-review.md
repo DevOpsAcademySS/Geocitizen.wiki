@@ -122,3 +122,13 @@ sonar_image: sonarqube:latest
 
 ## How to use?
 See [slides](https://softserve.academy/mod/resource/view.php?id=7270), №17.
+
+[Wait](https://imgur.com/IO0U0Un) until SonarQube [starts](https://imgur.com/YsfAyZz) on [ip:9090](http://ip:9000). It may take some time (2-5min).
+
+Then, login using [`admin`-`admin`](https://imgur.com/2vM8hgv) creds.
+
+Close the [notification](https://imgur.com/NI2Vnfl) about non-secure passwords and [update](https://imgur.com/qJGKEua) your password (Old Password is `admin`).
+
+Next, in [`How do you want to create your project?`](https://imgur.com/jKWlbda) choose [`Manually`](https://imgur.com/TnUbYtB).
+
+In [`Create a project`](https://imgur.com/OCkytsh), [set up](https://imgur.com/64KWkwG) `Project display name` and `Project key`.
