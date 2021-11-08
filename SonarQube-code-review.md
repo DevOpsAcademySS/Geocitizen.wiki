@@ -135,9 +135,9 @@ sonar_image: sonarqube:latest
 * In [`How do you want to create your project?`](https://imgur.com/jKWlbda) choose [`Manually`](https://imgur.com/TnUbYtB).
 * In [`Create a project`](https://imgur.com/OCkytsh), [set up](https://imgur.com/64KWkwG) `Project display name` and `Project key`.
 
-### [`Analyze your project`](https://imgur.com/1NNqGIA):
+### `Analyze your project`:
 In [`How do you want to analyze your repository?`](https://imgur.com/dV1ursu) choose [`Locally`](https://imgur.com/WYDYrer). 
-* [Provide a token](https://imgur.com/lkjKHN2) and save your token as text somewhere. 
+* [Provide](https://imgur.com/1NNqGIA) a [token](https://imgur.com/lkjKHN2) and save your token as text somewhere. 
 * Press `Continue`. 
 * Choose [What option best describes your build?](https://imgur.com/eZxjE9s), get the [command](https://imgur.com/iXVChvu) and run it in your project's folder.
 
