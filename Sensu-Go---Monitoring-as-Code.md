@@ -42,7 +42,7 @@ curl -s https://packagecloud.io/install/repositories/sensu/stable/script.deb.sh 
 # Install the sensu-go-backend package
 sudo apt-get install sensu-go-backend
 ```
-Also you can [Install](https://sensu.io/downloads) or [Download] it for other platforms.
+Also you can [Install] or [Download](https://sensu.io/downloads) it for other platforms.
 
 ### 2. [Configure and start]
 
@@ -178,7 +178,7 @@ The response should list the `check_cpu check`, returning an OK status (`0`)
 
 [Ports]:               <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#ports>
 [Sensu Docs]:          <https://docs.sensu.io/>
-[Download]:            <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#1-download>
+[Install]:             <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#1-download>
 [Configure and start]: <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#2-configure-and-start>
 [Initialize]:          <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#3-initialize>
 [Install sensuctl]:    <https://docs.sensu.io/sensu-go/latest/operations/deploy-sensu/install-sensu/#install-sensuctl>
