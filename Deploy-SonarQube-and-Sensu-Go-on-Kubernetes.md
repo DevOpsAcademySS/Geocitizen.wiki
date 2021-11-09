@@ -37,8 +37,8 @@ Check it by [http://127.0.0.1:8080](http://127.0.0.1:8080)
    Create [`sensugo.yml`](https://git.io/JPpw8) and deploy a Sensu cluster using `kubectl`:
 
    ```shell
-   $ kubectl create namespace sensu-example
-   $ kubectl --namespace sensu-example apply -f sensugo.yml
+   kubectl create namespace sensu-example
+   kubectl --namespace sensu-example apply -f sensugo.yml
    ```
 
 1. **Verify your Sensu staging environment**.
