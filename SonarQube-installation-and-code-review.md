@@ -69,8 +69,8 @@ ip
 ```
 Then, (optionally) in `roles` directory, run commands:
 ```
-ansible-galaxy init postgresql
-ansible-galaxy init tomcat
+ansible-galaxy init docker
+ansible-galaxy init sonarqube
 ```
 If you do not run these commands then create folders `docker`, `docker/tasks`, `sonarqube`, `sonarqube/tasks`, `sonarqube/vars` manually, or:
 ```
