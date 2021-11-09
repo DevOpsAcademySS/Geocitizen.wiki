@@ -5,8 +5,8 @@ Kubernetes (K8s) is an open-source system for automating deployment, scaling, an
 A Kubernetes cluster adds a new automation layer to Jenkins. Kubernetes makes sure that resources are used effectively and that your servers and underlying infrastructure are not overloaded. Kubernetes' ability to orchestrate container deployment ensures that Jenkins always has the right amount of resources available. This section will describe different options to install/run Jenkins on Kubernetes.
 
 Note: the documented approach with Minikube is a Quickstart guide only suited for development and testing purposes. It should not be used for production instances. Configure production instances based on the Kubernetes guidelines.
-#
-### Main Kubernetes Components:
+
+#### Main Kubernetes Components:
 
 0. Container
 1. Pod (object which contains one or more working Containers)
@@ -16,15 +16,17 @@ Note: the documented approach with Minikube is a Quickstart guide only suited fo
 5. Cluster (logical association of servers (Nodes))
 
 ([explanation](https://www.youtube.com/watch?v=ouKaU1B5eKM&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=7))
+#
+To start performing any commands with Kubernetes _cluster_, create and connect to it:
+### Create a minikube cluster with any Kubernetes engine:
+- Azure,
+- [AWS](https://www.youtube.com/watch?v=EcVit2Y5ytg&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=3), 
+- [GCP](https://www.youtube.com/watch?v=ZHv1c64PXO4&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=4),
+- or [start Minikube](https://minikube.sigs.k8s.io/docs/start/).
 
-> To start performing any commands with Kubernetes _cluster_, create it with any Kubernetes engine:
-> Azure,
-> [AWS](https://www.youtube.com/watch?v=EcVit2Y5ytg&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=3), 
-> [GCP](https://www.youtube.com/watch?v=ZHv1c64PXO4&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=4),
-> [start Minikube](https://minikube.sigs.k8s.io/docs/start/)
-> and have _kubectl_ [installed](https://kubernetes.io/ru/docs/tasks/tools/install-kubectl/)
+Also, you should have _kubectl_ [installed](https://kubernetes.io/ru/docs/tasks/tools/install-kubectl/).
 
-#### Log in and connect to cluster (after cluster is created)
+### Log in and connect to cluster
 First, do
 ```
 gcloud init
