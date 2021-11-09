@@ -24,7 +24,9 @@ echo "deb https://baltocdn.com/helm/stable/debian/ all main" | sudo tee /etc/apt
 sudo apt-get update
 sudo apt-get install helm
 ```
-## Configure Helm
+
+## Way1. Configure Helm
+(https://www.jenkins.io/doc/book/installing/kubernetes/)
 Once Helm is installed and set up properly, add the Jenkins repo as follows:
 ```
 helm repo add jenkinsci https://charts.jenkins.io
@@ -34,23 +36,21 @@ The helm charts in the Jenkins repo can be listed with the command:
 ```
 helm search repo jenkinsci
 ```
-## Create a persistent volume
+## Way1. Create a persistent volume
 We will create a volume which is called jenkins-pv.
 1. Paste the content from [https://raw.githubusercontent.com/installing-jenkins-on-kubernetes/jenkins-volume.yaml] into a YAML formatted file called `jenkins-volume.yaml`.
 2. Run the following command to apply the spec:
 ```
 kubectl apply -f jenkins-volume.yaml
 ```
-## Create a service account
+## Way1. Create a service account
 We will create a service account called jenkins:
 1. Paste the content from [https://raw.githubusercontent.com/installing-jenkins-on-kubernetes/jenkins-sa.yaml] into a YAML formatted file called `jenkins-sa.yaml`.
 2. Run the following command to apply the spec:
 ```
 kubectl apply -f jenkins-sa.yaml
 ```
-## Install Jenkins
-way1: https://www.jenkins.io/doc/book/installing/kubernetes/
-way2:
+## Way2. Install Jenkins
 ```
 helm search repo jenkins
 ```
