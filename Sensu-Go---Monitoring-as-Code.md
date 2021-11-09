@@ -42,7 +42,7 @@ curl -s https://packagecloud.io/install/repositories/sensu/stable/script.deb.sh 
 # Install the sensu-go-backend package
 sudo apt-get install sensu-go-backend
 ```
-Also you can [Download] it for other platforms.
+Also you can [Install](https://sensu.io/downloads) or [Download] it for other platforms.
 
 ### 2. [Configure and start]
 
