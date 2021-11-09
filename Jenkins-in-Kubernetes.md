@@ -58,7 +58,7 @@ use avalable instead of `jenkinsci`
 ```
 helm install jenkins jenkinsci/jenkins
 ```
-follow the instructions will be given in the output
+follow the instructions will be given in the output to open the app
 
 [Ubuntu]: <https://github.com/DevOpsAcademySS/Geocitizen/wiki/Docker-Installation>
 [your platform]: <https://docs.docker.com/engine/install/>
