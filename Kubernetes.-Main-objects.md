@@ -16,6 +16,19 @@
 > [start Minikube](https://minikube.sigs.k8s.io/docs/start/)
 > and have _kubectl_ [installed](https://kubernetes.io/ru/docs/tasks/tools/install-kubectl/)
 
+#### Log in and connect to cluster (after cluster is created)
+First, do
+```
+gcloud init
+```
+There you need to log in to your gcloud account, choose a project to work with and, optionally, choose default compute region
+
+Then do
+```
+gcloud services enable container.googleapis.com
+gcloud container clusters get-credentials <your-cluster-name>
+```
+Now, you are ready to manage your cluster.
 ### Pod
 See nodes:
 ```
