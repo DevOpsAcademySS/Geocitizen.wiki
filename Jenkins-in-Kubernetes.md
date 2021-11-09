@@ -25,7 +25,7 @@ sudo apt-get update
 sudo apt-get install helm
 ```
 
-## Way1. Configure Helm
+## Configure Helm
 (https://www.jenkins.io/doc/book/installing/kubernetes/)
 Once Helm is installed and set up properly, add the Jenkins repo as follows:
 ```
@@ -51,6 +51,7 @@ We will create a service account called jenkins:
 kubectl apply -f jenkins-sa.yaml
 ```
 ## Way2. Install Jenkins
+
 ```
 helm search repo jenkins
 ```
