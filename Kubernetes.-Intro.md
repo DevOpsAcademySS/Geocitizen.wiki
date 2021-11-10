@@ -240,8 +240,8 @@ kubectl delete deployment --all
 ```
 
 
-[Pod]: <https://github.com/DevOpsAcademySS/Geocitizen/wiki/Kubernetes.-Intro/_edit#pod>
-[Deployment]: <https://github.com/DevOpsAcademySS/Geocitizen/wiki/Kubernetes.-Intro/_edit#deployment>
+[Pod]: <https://github.com/DevOpsAcademySS/Geocitizen/wiki/Kubernetes.-Intro#pod>
+[Deployment]: <https://github.com/DevOpsAcademySS/Geocitizen/wiki/Kubernetes.-Intro#deployment>
 
 [Azure Kubernetes Service]: <https://azure.microsoft.com/en-us/services/kubernetes-service/#overview>
 [Amazon Elastic Kubernetes Service]: <https://aws.amazon.com/eks/?nc1=h_ls>
