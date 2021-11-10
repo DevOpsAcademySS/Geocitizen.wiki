@@ -1,5 +1,6 @@
 1. [Why do we need to automate the deployment?](#why-we-need)
-2. 
+2. How we do it manually
+
 
 ## Why do we need that? <a name="why-we-need"></a>
 - To deploy the site quickly
@@ -52,7 +53,7 @@ If there is nothing installed on the server, you`ll be notified that maven is no
 
 #
 then, if there are no bugs, we can try to
-### 2. automate the deployment
+## Automate the deployment
 
 to do that, we automate:
 - web and database servers deployment (using [Terraform] instructions)
