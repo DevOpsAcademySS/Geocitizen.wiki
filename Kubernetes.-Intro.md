@@ -177,11 +177,11 @@ kubectl get hpa
 ```
 We can update images in deployments.
 
-See deployments history:
+#### See deployments history:
 ```
 kubectl rollout history deployment/<deployment-name>
 ```
-See deployment status:
+#### See deployment status:
 ```
 kubectl rollout status deployment/<deployment-name>
 ```
@@ -206,7 +206,7 @@ Now, you can check rollout history:
 ```
 kubectl rollout history deployment/<deployment-name>
 ```
-Reroll to previous rollout (rollback):
+#### Reroll to previous rollout (do rollback):
 ```
 kubectl rollout undo deployment/<deployment-name>
 ```
@@ -216,7 +216,7 @@ kubectl rollout status deployment/<deployment-name>
 ```
 kubectl describe deployments <deployment-name>
 ```
-If image version set to `latest`, but is not latest, update deployment`s image:
+Update deployment`s image (when image version set to `latest`, but is not latest):
 ```
 kubectl rollout restart deployment/<deployment-name>
 ```
