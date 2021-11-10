@@ -1,3 +1,24 @@
+Jenkins (with `notifications`):
+* run terraform: create Jenkins agent
+* run terragrunt (using agent):
+  * AWS: geo server, geo rds, remote backend
+  * GCP: ansible server
+  * GCP: sensu backend
+  * GCP: sensu agent
+  * vagrant: sensu agent
+* run ansible:
+  * change and deploy geo (docker -> nexus)
+  * test geo on SonarQube
+
+
+Ansible server (maybe on [AWX]):
+* docker
+* sonarqube
+
+Sensu ()
+* 
+
+
 ## Jenkins
 ### Where:
 - http://localhost:8080/
@@ -37,4 +58,5 @@
 - prometheus: `kubectl port-forward svc/my-kube-prometheus-stack-prometheus -n monitoring 9090`
 
 
-
+[AWX]: <https://github.com/DevOpsAcademySS/Geocitizen/wiki/AWX-Configuration>
+[SonarQube] : <https://github.com/DevOpsAcademySS/Geocitizen/wiki/Demo%3A-Kateryna/#sonarqube>
