@@ -24,7 +24,7 @@ To start performing any commands with Kubernetes _cluster_, create and connect t
 - [GCP](https://www.youtube.com/watch?v=ZHv1c64PXO4&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=4),
 - or [start Minikube](https://minikube.sigs.k8s.io/docs/start/).
 
-Also, you should have _kubectl_ [installed](https://kubernetes.io/ru/docs/tasks/tools/install-kubectl/).
+Also, you should have [_kubectl_](https://kubernetes.io/ru/docs/tasks/tools/install-kubectl/) installed.
 
 ### Log in and connect to cluster
 First, do
