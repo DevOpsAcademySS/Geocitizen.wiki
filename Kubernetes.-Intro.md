@@ -11,7 +11,7 @@ Note: the documented approach with Minikube is a Quickstart guide only suited fo
 0. Container
 1. [Pod] (object which contains one or more working Containers)
 2. [Deployment] (set of identical Pods, which is needed for Auto Scaling and Container Image updates and which contains minimum set of working Pods)
-3. Service (provides access to Pods which run in Deployment, using: ClusterIP/NodePort/LoadBalancer/ExternalName)
+3. [Service] (provides access to Pods which run in Deployment, using: ClusterIP/NodePort/LoadBalancer/ExternalName)
 4. Nodes (servers)
 5. Cluster (logical association of servers (Nodes))
 
@@ -48,6 +48,10 @@ gcloud container clusters list
 gcloud container clusters get-credentials <your-cluster-name>
 ```
 Now, you are ready to manage your cluster.
+
+
+
+
 ## Pod
 source: [ADV-IT](https://www.youtube.com/watch?v=kGwe8IEDiX4&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=8)
 #### See nodes:
@@ -119,6 +123,10 @@ After apply, you can start using your pod. For example, do [port-forwarding] to 
 ```
 kubectl delete -f <pod-manifest-file>.yaml
 ```
+
+
+
+
 
 ## Deployment
 source: [ADV-IT](https://www.youtube.com/watch?v=l2byGad0Kk4&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=9)
@@ -240,8 +248,15 @@ kubectl delete deployment --all
 ```
 
 
+
+
+## Service 
+
+
+
 [Pod]: <https://github.com/DevOpsAcademySS/Geocitizen/wiki/Kubernetes.-Intro#pod>
 [Deployment]: <https://github.com/DevOpsAcademySS/Geocitizen/wiki/Kubernetes.-Intro#deployment>
+[Service]: <>
 
 [Azure Kubernetes Service]: <https://azure.microsoft.com/en-us/services/kubernetes-service/#overview>
 [Amazon Elastic Kubernetes Service]: <https://aws.amazon.com/eks/?nc1=h_ls>
