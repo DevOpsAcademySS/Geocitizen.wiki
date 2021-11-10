@@ -58,4 +58,4 @@
 
 **Or you can just do:**
     
-    `make all`
+ make all
