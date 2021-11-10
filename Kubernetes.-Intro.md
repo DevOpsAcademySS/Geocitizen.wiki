@@ -9,8 +9,8 @@ Note: the documented approach with Minikube is a Quickstart guide only suited fo
 #### Main Kubernetes Components:
 
 0. Container
-1. Pod (object which contains one or more working Containers)
-2. Deployment (set of identical Pods, which is needed for Auto Scaling and Container Image updates and which contains minimum set of working Pods)
+1. [Pod] (object which contains one or more working Containers)
+2. [Deployment] (set of identical Pods, which is needed for Auto Scaling and Container Image updates and which contains minimum set of working Pods)
 3. Service (provides access to Pods which run in Deployment, using: ClusterIP/NodePort/LoadBalancer/ExternalName)
 4. Nodes (servers)
 5. Cluster (logical association of servers (Nodes))
@@ -28,14 +28,16 @@ To start performing any commands with Kubernetes _cluster_, create and connect t
 
 Also, you should have [_kubectl_](https://kubernetes.io/ru/docs/tasks/tools/install-kubectl/) installed.
 
-### Log in and connect to cluster
+* Log in to gcloud and connect to cluster:
+
 We used [gcloud](https://cloud.google.com/sdk/docs/install):
 
 First, do
 ```
 gcloud init
 ```
-There you need to log in to your gcloud account, choose a project to work with and, optionally, choose default compute region
+
+> There you will need to log in to your gcloud account, choose a project to work with and, optionally, choose default compute region
 
 Then do
 ```
@@ -46,16 +48,17 @@ gcloud container clusters list
 gcloud container clusters get-credentials <your-cluster-name>
 ```
 Now, you are ready to manage your cluster.
-### Pod
-See nodes:
+## Pod
+source: [ADV-IT](https://www.youtube.com/watch?v=kGwe8IEDiX4&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=8)
+#### See nodes:
 ```
 kubectl get nodes
 ```
-See pods:
+#### See pods:
 ```
 kubectl get pods
 ```
-Run pod:
+#### Run pod:
 ```
 kubectl run {name} --image={image} --port={port}
 ```
@@ -67,15 +70,15 @@ Then, see pods:
 ```
 kubectl get pods
 ```
-To delete pod, execute:
+#### To delete pod, execute:
 ```
 kubectl delete pods {name}
 ```
-To see pod info:
+#### To see pod info:
 ```
 kubectl describe pods {name}
 ```
-To execute other commands, run:
+#### To execute other commands, run:
 ```
 kubectl exec {name} -- {command}
 ```
@@ -83,17 +86,163 @@ kubectl exec {name} -- {command}
 
 > Or to interactively execute shell in server, run: `kubectl exec -it hello -- sh`
 
-To view pod logs, run:
+#### To view pod logs, run:
 ```
 kubectl logs {name}
 ```
-To forward port from your machine (on which you run your kubectl commands) to pod port, run:
+#### To forward port from your machine (on which you run your kubectl commands) to pod port, run:
 ```
 kubectl port-forward {name} {machine-port}:{pod-port}
 ```
+#### Create pod from file config:
+```
+kubectl apply -f <pod-manifest-file>.yaml
+```
+Manifest file example:
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sonarqube-pod
+spec:
+  containers:
+    - name: sonarqube-container
+      image: sonarqube
+      ports:
+        - containerPort: 80
+```
+As you remember, pod can use more containers, so you can decribe so many as you need.
+
+After apply, you can start using your pod. For example, do [port-forwarding] to view app in browser.
+
+#### Delete pod created from file:
+```
+kubectl delete -f <pod-manifest-file>.yaml
+```
+
+## Deployment
+#### See deployments:
+```
+kubectl get deployments
+```
+or
+```
+kubectl get deploy
+```
+#### Create deployment:
+```
+kubectl create deployment <deployment-name> --image <image-name>
+```
+Deployment created pod. 
+
+So, see pods:
+```
+kubectl get pods
+```
+See pod description:
+```
+kubectl describe pods {name}
+```
+See deployment description:
+```
+kubectl describe deployments {name}
+```
+Scale deployment:
+```
+kubectl scale deployment <deployment-name> --replicas <pods-number>
+```
+Now, check new amount of pods:
+```
+kubectl get pods
+```
+```
+kubectl get deployments
+```
+See replicas set:
+```
+kubectl get rs
+```
+If you delete pod, another recreates immediately.
+
+Deployment will constantly keep pods number as set while scaling.
+
+To autoscale deployment, do:
+```
+kubectl autoscale deployment <deployment-name> --min=<min-pods> --max=6 --cpu-percent=80
+```
+See horizontal pod autoscalers:
+```
+kubectl get hpa
+```
+We can update images in deployments.
+
+See deployments history:
+```
+kubectl rollout history deployment/<deployment-name>
+```
+See deployment status:
+```
+kubectl rollout status deployment/<deployment-name>
+```
+#### Change image:
+Get deployment`s container name:
+```
+kubectl describe deployments <deployment-name>
+```
+Change image in deployment`s containers:
+```
+kubectl set image deployment/<deployment-name> <container-name>=<new-image-name>
+```
+Check decription:
+```
+kubectl describe deployments <deployment-name>
+```
+Check deployment`s rollout status:
+```
+kubectl rollout status deployment/<deployment-name>
+```
+Now, you can check rollout history:
+```
+kubectl rollout history deployment/<deployment-name>
+```
+Reroll to previous rollout (rollback):
+```
+kubectl rollout undo deployment/<deployment-name>
+```
+```
+kubectl rollout status deployment/<deployment-name>
+```
+```
+kubectl describe deployments <deployment-name>
+```
+If image version set to `latest`, but is not latest, update deployment`s image:
+```
+kubectl rollout restart deployment/<deployment-name>
+```
+#### Create deployment from manifest file:
+```
+kubectl apply -f <deployment-manifest-file>.yaml
+```
+See manifests exapmles [here](https://imgur.com/5OuTJ5B)
+#### Kill deployment from manifest file:
+```
+kubectl delete -f <deployment-manifest-file>.yaml
+```
+Delete deployment:
+```
+kubectl delete deployments <deployment-name>
+
+```
+Delete all deployments:
+```
+kubectl delete deployment --all
+```
 
 
+[Pod]: <https://github.com/DevOpsAcademySS/Geocitizen/wiki/Kubernetes.-Intro/_edit#pod>
+[Deployment]: <https://github.com/DevOpsAcademySS/Geocitizen/wiki/Kubernetes.-Intro/_edit#deployment>
 
 [Azure Kubernetes Service]: <https://azure.microsoft.com/en-us/services/kubernetes-service/#overview>
 [Amazon Elastic Kubernetes Service]: <https://aws.amazon.com/eks/?nc1=h_ls>
 [Google Kubernetes Engine]: <https://cloud.google.com/kubernetes-engine>
+[port-forwarding]: <https://github.com/DevOpsAcademySS/Geocitizen/wiki/Kubernetes.-Intro/_edit#to-forward-port-from-your-machine-on-which-you-run-your-kubectl-commands-to-pod-port-run>
