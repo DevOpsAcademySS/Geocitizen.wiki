@@ -80,6 +80,7 @@ To execute other commands, run:
 kubectl exec {name} -- {command}
 ```
 > For example, to print date of server, run:  `kubectl exec hello -- date`.
+
 > Or to interactively execute shell in server, run: `kubectl exec -it hello -- sh`
 
 To view pod logs, run:
