@@ -11,7 +11,7 @@ Jenkins (with `notifications`):
   * test geo on SonarQube
 
 
-Ansible server (maybe on [AWX]):
+Ansible server (maybe on `[AWX]`):
 * docker
 * sonarqube
 
