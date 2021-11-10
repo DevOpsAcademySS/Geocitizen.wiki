@@ -17,16 +17,20 @@ Note: the documented approach with Minikube is a Quickstart guide only suited fo
 
 ([explanation](https://www.youtube.com/watch?v=ouKaU1B5eKM&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=7))
 #
+## Prerequisites
+
 To start performing any commands with Kubernetes _cluster_, create and connect to it:
-### Create a minikube cluster with any Kubernetes engine:
-- Azure,
-- [AWS](https://www.youtube.com/watch?v=EcVit2Y5ytg&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=3), 
-- [GCP](https://www.youtube.com/watch?v=ZHv1c64PXO4&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=4),
-- or [start Minikube](https://minikube.sigs.k8s.io/docs/start/).
+* Create a Kubernetes cluster with any Kubernetes engine:
+  * [Azure Kubernetes Service] (AKS) in Azure
+  * [Amazon Elastic Kubernetes Service] (EKS) in AWS ([how to](https://www.youtube.com/watch?v=EcVit2Y5ytg&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=3)), 
+  * [Google Kubernetes Engine] (GKE) in GCP ([how to](https://www.youtube.com/watch?v=ZHv1c64PXO4&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=4)),
+  * or [Minikube](https://minikube.sigs.k8s.io/docs/start/).
 
 Also, you should have [_kubectl_](https://kubernetes.io/ru/docs/tasks/tools/install-kubectl/) installed.
 
 ### Log in and connect to cluster
+We used [gcloud](https://cloud.google.com/sdk/docs/install):
+
 First, do
 ```
 gcloud init
@@ -36,6 +40,9 @@ There you need to log in to your gcloud account, choose a project to work with a
 Then do
 ```
 gcloud services enable container.googleapis.com
+gcloud container clusters list
+```
+```
 gcloud container clusters get-credentials <your-cluster-name>
 ```
 Now, you are ready to manage your cluster.
@@ -83,3 +90,9 @@ To forward port from your machine (on which you run your kubectl commands) to po
 ```
 kubectl port-forward {name} {machine-port}:{pod-port}
 ```
+
+
+
+[Azure Kubernetes Service]: <https://azure.microsoft.com/en-us/services/kubernetes-service/#overview>
+[Amazon Elastic Kubernetes Service]: <https://aws.amazon.com/eks/?nc1=h_ls>
+[Google Kubernetes Engine]: <https://cloud.google.com/kubernetes-engine>
