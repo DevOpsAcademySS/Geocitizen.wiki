@@ -1,8 +1,8 @@
-1. [Why do we need to automate the deployment?](#why-we-need)
+1. Why do we need to automate the deployment?
 2. How we do it manually
 
 
-## Why do we need that? <a name="why-we-need"></a>
+## Why do we need that?
 - To deploy the site quickly
   - that can be useful in case of it`s fail. we can deploy it again using source code quickly and simply.
   - to make sure there are no mistakes in the settings. having adjusted one pipeline we do not need to create or follow the instructions many times
