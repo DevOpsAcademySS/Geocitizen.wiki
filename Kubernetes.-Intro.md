@@ -216,7 +216,7 @@ kubectl rollout status deployment/<deployment-name>
 ```
 kubectl describe deployments <deployment-name>
 ```
-Update deployment`s image (when image version set to `latest`, but is not latest):
+#### Update deployment's image (when image version set to `latest`, but is not latest):
 ```
 kubectl rollout restart deployment/<deployment-name>
 ```
@@ -229,7 +229,7 @@ See manifests exapmles [here](https://imgur.com/5OuTJ5B)
 ```
 kubectl delete -f <deployment-manifest-file>.yaml
 ```
-Delete deployment:
+#### Delete deployment:
 ```
 kubectl delete deployments <deployment-name>
 
