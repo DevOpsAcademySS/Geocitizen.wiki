@@ -25,5 +25,5 @@ Welcome to the Geocitizen wiki!
 - Jenkins in Kubernetes - https://github.com/DevOpsAcademySS/Geocitizen/wiki/Jenkins-in-Kubernetes
 - Kubernetes. Intro - https://github.com/DevOpsAcademySS/Geocitizen/wiki/Kubernetes.-Intro
 - Sensu Go Monitoring as Code - https://github.com/DevOpsAcademySS/Geocitizen/wiki/Sensu-Go---Monitoring-as-Code
-- Setting up automatic deployment of Geocitizen web application - https://github.com/DevOpsAcademySS/Geocitizen/wiki/Setting-up-automatic-deployment-of-- - Geocitizen-web-application
+- Setting up automatic deployment of Geocitizen web application - https://github.com/DevOpsAcademySS/Geocitizen/wiki/Setting-up-automatic-deployment-of-Geocitizen-web-application
 - SonarQube installation and code review - https://github.com/DevOpsAcademySS/Geocitizen/wiki/SonarQube-installation-and-code-review
