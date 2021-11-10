@@ -251,12 +251,62 @@ kubectl delete deployment --all
 
 
 ## Service 
+source: [ADV-IT](https://www.youtube.com/watch?v=MRNGw08i6S4&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=10)
+
+#### Create ClusterIP service:
+```
+kubectl expose deployment <deployment-name> --type=ClusterIP --port 80
+```
+```
+kubectl get services
+```
+or
+```
+kubectl get svc
+```
+Now you can see content of service app:
+```
+curl <service-ip>
+```
+To delete service, run:
+```
+kubectl delete svc <service-name>
+```
+Deployment should still be up:
+```
+kubectl get deploy
+```
+
+#### Create NodePort service:
+```
+kubectl expose deployment <deployment-name> --type=NodePort --port 80
+```
+```
+kubectl get svc
+```
+Now you can view app via <node-ip>:<node-port>. <node-port> is in PORT(S) column, after `:`.
+> For example, if service's `PORT(S)` is `80:30363/TCP`, <node-port> is 30363.
+```
+kubectl delete svc <service-name>
+```
+
+#### Create LoadBalancer service:
+```
+kubectl expose deployment <deployment-name> --type=LoadBalancer --port 80
+```
+```
+kubectl get svc
+```
+That's it. Wait until EXTERNAL-IP is pending. Then, go to EXTERNAL-IP. It is your service's LoadBalancer's ip.
+
+Use manifest files to create services:
+[ADV-IT github](https://github.com/adv4000/k8s-lessons/tree/master/Lesson-10-Services)
 
 
 
 [Pod]: <https://github.com/DevOpsAcademySS/Geocitizen/wiki/Kubernetes.-Intro#pod>
 [Deployment]: <https://github.com/DevOpsAcademySS/Geocitizen/wiki/Kubernetes.-Intro#deployment>
-[Service]: <>
+[Service]: <https://github.com/DevOpsAcademySS/Geocitizen/wiki/Kubernetes.-Intro#service>
 
 [Azure Kubernetes Service]: <https://azure.microsoft.com/en-us/services/kubernetes-service/#overview>
 [Amazon Elastic Kubernetes Service]: <https://aws.amazon.com/eks/?nc1=h_ls>
