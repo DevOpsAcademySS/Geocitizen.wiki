@@ -121,6 +121,7 @@ kubectl delete -f <pod-manifest-file>.yaml
 ```
 
 ## Deployment
+source: [ADV-IT](https://www.youtube.com/watch?v=l2byGad0Kk4&list=PLg5SS_4L6LYvN1RqaVesof8KAf-02fJSi&index=9)
 #### See deployments:
 ```
 kubectl get deployments
@@ -147,7 +148,7 @@ See deployment description:
 ```
 kubectl describe deployments {name}
 ```
-Scale deployment:
+#### Scale deployment:
 ```
 kubectl scale deployment <deployment-name> --replicas <pods-number>
 ```
@@ -158,19 +159,19 @@ kubectl get pods
 ```
 kubectl get deployments
 ```
-See replicas set:
+#### See replicas set:
 ```
 kubectl get rs
 ```
-If you delete pod, another recreates immediately.
+If you delete pod, another will be recreated immediately.
 
 Deployment will constantly keep pods number as set while scaling.
 
-To autoscale deployment, do:
+#### To autoscale deployment, do:
 ```
 kubectl autoscale deployment <deployment-name> --min=<min-pods> --max=6 --cpu-percent=80
 ```
-See horizontal pod autoscalers:
+#### See horizontal pod autoscalers:
 ```
 kubectl get hpa
 ```
