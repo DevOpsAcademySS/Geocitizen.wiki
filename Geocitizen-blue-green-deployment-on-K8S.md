@@ -56,6 +56,6 @@
 
     `make delete-blue`
 
-**Or you can just do:**
+Or you can just do:
     
- make all
+ `make all`
